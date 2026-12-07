@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+/*
+ * Security printing. One engraving ink (jade), security paper (pale mint), vermilion for serials
+ * and the one action, polymer ochre for an earned Stamp. Everything else is line-work.
+ */
+:root {
+  --paper: #eaf2ec;
+  --paper-2: #dde9e0;
+  --paper-3: #f4f8f5;
+  --ink: #0b5a43;
+  --ink-deep: #062a1f;
+  --ink-soft: #3d6e5d;
+  --ink-line: color-mix(in oklab, var(--ink) 22%, transparent);
+  --vermilion: #c3321c;
+  --vermilion-deep: #9e2614;
+  --ochre: #b97a0e;
+  --ochre-soft: #f3dfae;
+  --on-deep: #e3efe7;
+  --on-deep-2: #a9c8b8;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-print: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-deep: var(--vermilion-deep);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-2: var(--on-deep-2);
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+}
+
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink-deep);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ochre-soft);
+  color: var(--ink-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+* {
+  scrollbar-color: var(--ink-soft) var(--paper-2);
+}
+
+input,
+select {
+  caret-color: var(--vermilion);
+}
+
+/* Wide engraved capitals for denominations and headlines. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.serial {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+/* Security paper: a fine wave field printed in the ink at low strength. */
+.security-paper {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cg fill='none' stroke='%230b5a43' stroke-opacity='.075' stroke-width='.6'%3E%3Cpath d='M0 6 Q30 0 60 6 T120 6 T180 6 T240 6'/%3E%3Cpath d='M0 18 Q30 12 60 18 T120 18 T180 18 T240 18'/%3E%3Cpath d='M0 30 Q30 24 60 30 T120 30 T180 30 T240 30'/%3E%3Cpath d='M0 42 Q30 36 60 42 T120 42 T180 42 T240 42'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* An engraving is a mask: the plate's linework, printed in whatever ink the element carries. */
+.engraving {
+  background-color: currentColor;
+  mask-image: var(--plate);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: var(--plate);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* Microprint: a line of type too small to read at a glance, as on a note's frame. */
+.microtext {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100;
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* The braided band drifts along the frame, the way line-work shimmers when a note tilts. */
+@keyframes ribbon-drift {
+  to {
+    transform: translateX(calc(-1 * var(--tile, 720px)));
+  }
+}
+.ribbon-track {
+  animation: ribbon-drift 60s linear infinite;
+}
+
+/* A Stamp being printed: the rosette's lines sweep in, then the ochre ink settles. */
+@keyframes print-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-settle {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.stamp-printing path {
+  stroke-dasharray: 1;
+  animation: print-line 620ms var(--ease-print) both;
+}
+.stamp-printing .stamp-core {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ink-settle 520ms var(--ease-out) 180ms both;
+}
+
+/* Cancellation: the round "Canjeado" stamp lands across the note. */
+@keyframes cancel-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.6) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-14deg);
+  }
+}
+.cancel-stamp {
+  animation: cancel-in 380ms var(--ease-out) both;
+}
+
+/* Sections settle in once as they arrive; content is visible by default without JS. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+[data-reveal='pending'] {
+  opacity: 0;
+}
+[data-reveal='shown'] {
+  animation: rise 700ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ribbon-track,
+  .stamp-printing path,
+  .stamp-printing .stamp-core,
+  .cancel-stamp,
+  [data-reveal='shown'] {
+    animation: none;
+  }
+  [data-reveal='pending'] {
+    opacity: 1;
+  }
+}

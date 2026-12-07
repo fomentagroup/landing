@@ -1,0 +1,506 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "saveChanges": "Guardar cambios",
+    "search": "Buscar",
+    "retry": "Reintentar",
+    "undo": "Deshacer",
+    "viewAll": "Ver todo",
+    "export": "Exportar",
+    "actions": "Acciones",
+    "actionsFor": "Acciones para {name}",
+    "signOut": "Cerrar sesión",
+    "language": "Idioma",
+    "languages": {
+      "es-CR": "Español",
+      "en": "English"
+    },
+    "today": "Hoy",
+    "sampleData": "Datos de ejemplo",
+    "countOf": "{shown} de {total}"
+  },
+  "ui": {
+    "loading": "Cargando",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "choose": "Elegir",
+    "openMenu": "Abrir menú",
+    "mainNav": "Principal",
+    "missing": "Sin dato",
+    "otpDigit": "Dígito {index} de {length}",
+    "stampCard": {
+      "label": "Tarjeta de {merchant}",
+      "summary": "{required, plural, one {# sello} other {# sellos}} · {reward}",
+      "progress": "{filled} de {required} sellos",
+      "ready": "Tu {reward} está listo",
+      "left": "Te {left, plural, one {falta <b>1 sello</b>} other {faltan <b># sellos</b>}} para {reward}"
+    },
+    "stampStrip": {
+      "label": "Tarjeta {name}",
+      "progress": "{filled} de {required} sellos",
+      "left": "{left, plural, one {Falta <b>1 sello</b>} other {Faltan <b># sellos</b>}} para {reward}",
+      "ready": "{reward} listo para canjear"
+    },
+    "memberCode": {
+      "label": "Código de cliente en {merchant}: {code}",
+      "hint": "Muéstralo en caja para sumar tus sellos"
+    },
+    "routeError": {
+      "title": "Esta pantalla no se pudo mostrar",
+      "body": "Algo falló al abrirla. Vuelve a intentarlo; si sigue igual, ve al inicio y entra de nuevo.",
+      "retry": "Reintentar",
+      "home": "Ir al inicio"
+    }
+  },
+  "staffAuth": {
+    "backToSignIn": "Volver a iniciar sesión",
+    "reasons": {
+      "expired": "Tu sesión terminó. Vuelve a entrar para continuar donde estabas.",
+      "signed_out": "Cerraste sesión."
+    },
+    "credentials": {
+      "title": "Inicia sesión",
+      "body": "Entra con el correo de tu invitación.",
+      "email": "Correo",
+      "password": "Contraseña",
+      "missing": "Escribe tu correo y tu contraseña.",
+      "submit": "Entrar",
+      "invitationOnly": "Las cuentas se crean solo por invitación. Si no tienes una, pídela a quien administra tu equipo."
+    },
+    "invitation": {
+      "title": "Crea tu contraseña",
+      "body": "Te invitaron a Fomenta. Elige una contraseña para tu cuenta.",
+      "password": "Contraseña nueva",
+      "passwordHint": "Al menos {min} caracteres. Una frase larga es más segura y fácil de recordar.",
+      "confirmation": "Repite la contraseña",
+      "tooShort": "La contraseña necesita al menos {min} caracteres.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "submit": "Crear cuenta",
+      "invalidTitle": "Este enlace no sirve",
+      "invalidBody": "Abre el enlace completo de tu invitación. Si venció o ya lo usaste, pide uno nuevo."
+    },
+    "mfa": {
+      "title": "Verifica que eres tú",
+      "body": "Escribe el código de 6 dígitos de tu app de autenticación.",
+      "code": "Código",
+      "useRecoveryCode": "Perdí mi app: usar un código de recuperación",
+      "recoveryTitle": "Usa un código de recuperación",
+      "recoveryBody": "Escribe uno de los códigos que guardaste al configurar tu cuenta. Cada uno sirve una sola vez.",
+      "recoveryCode": "Código de recuperación",
+      "recoverySubmit": "Entrar",
+      "useAuthenticator": "Usar la app de autenticación",
+      "fewCodesLeft": "{count, plural, =0 {Usaste tu último código de recuperación.} one {Te queda # código de recuperación.} other {Te quedan # códigos de recuperación.}} Pide a soporte que restablezca tu verificación."
+    },
+    "enroll": {
+      "title": "Protege tu cuenta",
+      "body": "Tu cuenta necesita verificación en dos pasos. Configúrala una vez con una app de autenticación, como Google Authenticator, Microsoft Authenticator o 1Password.",
+      "scan": "1. Escanea este código con la app",
+      "qrLabel": "Código QR para agregar tu cuenta de Fomenta a la app de autenticación",
+      "cantScan": "¿No puedes escanearlo?",
+      "typeKey": "Agrega la cuenta a mano con esta clave:",
+      "code": "2. Escribe el código de 6 dígitos que muestra la app"
+    },
+    "recoveryCodes": {
+      "title": "Guarda tus códigos de recuperación",
+      "body": "Si pierdes tu teléfono, cada uno de estos {count} códigos te deja entrar una vez. No los vas a volver a ver: guárdalos en un lugar seguro, como tu gestor de contraseñas.",
+      "listLabel": "Códigos de recuperación",
+      "copy": "Copiar",
+      "copied": "Códigos copiados",
+      "copyFailed": "No pudimos copiar. Descárgalos o anótalos.",
+      "download": "Descargar",
+      "fileHeader": "Fomenta: códigos de recuperación. Cada código sirve una sola vez.",
+      "confirm": "Ya guardé mis códigos en un lugar seguro",
+      "continue": "Continuar"
+    },
+    "session": {
+      "checking": "Revisando tu sesión",
+      "failedTitle": "No pudimos abrir tu sesión",
+      "retry": "Reintentar",
+      "useAnotherAccount": "Entrar con otra cuenta",
+      "wrongAccount": {
+        "fomenta_operator": {
+          "title": "Esta cuenta no es del equipo de Fomenta",
+          "body": "{email} es una cuenta de comercio. El Command Center es solo para el equipo de Fomenta."
+        },
+        "staff_member": {
+          "title": "Esta cuenta no es de un comercio",
+          "body": "{email} es una cuenta del equipo de Fomenta. Usa el Command Center."
+        }
+      }
+    },
+    "account": {
+      "mfaOn": "Verificación en dos pasos activa",
+      "mfaOff": "Sin verificación en dos pasos"
+    },
+    "poweredBy": "Con Fomenta"
+  },
+  "problems": {
+    "unknown": "Algo salió mal. Inténtalo de nuevo.",
+    "unknownWithReference": "Algo salió mal. Si vuelve a pasar, comparte esta referencia con soporte: {requestId}",
+    "network_error": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
+    "internal_error": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
+    "validation_failed": "Revisa los datos marcados e inténtalo de nuevo.",
+    "bad_request": "No pudimos procesar la solicitud.",
+    "unauthenticated": "Tu sesión terminó. Vuelve a entrar.",
+    "unauthorized": "Tu sesión terminó. Vuelve a entrar.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "not_found": "No encontramos lo que buscas.",
+    "conflict": "Alguien cambió esto al mismo tiempo. Recarga e inténtalo de nuevo.",
+    "too_many_requests": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+    "idempotency_key_required": "No pudimos procesar la solicitud. Inténtalo de nuevo.",
+    "idempotency_key_invalid": "No pudimos procesar la solicitud. Inténtalo de nuevo.",
+    "cursor_invalid": "La lista cambió. Vuelve a cargarla.",
+    "limit_invalid": "La lista cambió. Vuelve a cargarla.",
+    "invalid_credentials": "El correo o la contraseña no coinciden. Después de 5 intentos fallidos, la cuenta se bloquea por 15 minutos.",
+    "invalid_challenge": "El inicio de sesión venció. Vuelve a empezar.",
+    "invalid_mfa_code": "Ese código no coincide. Usa el más reciente de tu app de autenticación. Después de 5 intentos fallidos, la cuenta se bloquea por 15 minutos.",
+    "invalid_recovery_code": "Ese código de recuperación no es válido o ya se usó. Cada código sirve una sola vez.",
+    "invalid_refresh_token": "Tu sesión terminó. Vuelve a entrar.",
+    "mfa_not_enrolled": "Primero configura tu app de autenticación.",
+    "mfa_already_enrolled": "Tu app de autenticación ya está configurada.",
+    "invitation_invalid": "La invitación venció o ya se usó. Pide una nueva.",
+    "account_exists": "Ya existe una cuenta con ese correo. Entra con ella.",
+    "weak_password": "Elige una contraseña más larga y difícil de adivinar.",
+    "invalid_phone": "Ese número no parece válido. Revisa los dígitos.",
+    "invalid_code": "Ese código no coincide. Revisa el último mensaje o pide uno nuevo.",
+    "otp_unavailable": "No pudimos enviar el código ahora. Inténtalo en unos minutos.",
+    "country_not_configured": "Fomenta todavía no está disponible en ese país.",
+    "country_not_found": "Fomenta todavía no está disponible en ese país.",
+    "consent_version_not_current": "Los términos se actualizaron. Revísalos y acéptalos de nuevo.",
+    "consent_version_not_found": "No encontramos esos términos. Recarga la página.",
+    "assisted_enrollment_disabled": "La inscripción asistida no está activa en este comercio.",
+    "assisted_enrollment_invalid": "Este código venció o ya se usó. Pide uno nuevo en caja.",
+    "not_a_customer": "Todavía no estás inscrito en este comercio.",
+    "member_code_not_found": "Ese código no es de un cliente de este comercio.",
+    "capture_limit_reached": "Este cliente ya sumó lo permitido aquí hace poco. Inténtalo más tarde.",
+    "merchant_not_found": "No encontramos este comercio.",
+    "merchant_suspended": "Este comercio está pausado.",
+    "role_not_allowed": "Tu rol no permite hacer esto.",
+    "support_access_required": "Necesitas un acceso de soporte aprobado para ver datos de clientes.",
+    "support_access_not_found": "No encontramos ese acceso de soporte.",
+    "support_access_active": "Esa persona ya tiene un acceso de soporte activo en este comercio.",
+    "not_a_fomenta_operator": "Ese correo no es de una cuenta del equipo de Fomenta.",
+    "operator_only": "Solo el equipo de Fomenta puede hacer esto.",
+    "brand_name_taken": "Ya existe una marca con ese nombre.",
+    "brand_not_found": "No encontramos esa marca.",
+    "location_closed": "Ese local está cerrado.",
+    "amount_required": "Este programa tiene compra mínima: registra el monto de la compra.",
+    "closing_staff_member_not_found": "Esa persona no es parte del equipo de este comercio.",
+    "external_reference_taken": "Ese número de factura ya está registrado.",
+    "brand_has_program": "Esa marca ya tiene un programa de sellos.",
+    "program_not_found": "No encontramos ese programa de sellos.",
+    "program_name_taken": "Ya hay un programa de sellos con ese nombre.",
+    "program_rule_version_conflict": "Alguien acaba de publicar una versión nueva. Revísala e inténtalo de nuevo.",
+    "location_not_found": "No encontramos ese local.",
+    "location_qr_not_found": "No encontramos ese código QR.",
+    "location_qr_deactivated": "Ese código QR está desactivado. Genera uno nuevo.",
+    "category_not_found": "Elige una categoría de la lista.",
+    "administrative_area_not_found": "Elige una ubicación de la lista.",
+    "membership_not_found": "No encontramos esa persona en el equipo.",
+    "already_a_member": "Esa persona ya es parte del equipo.",
+    "operator_cannot_be_staff": "Una cuenta de Fomenta no puede ser parte del equipo de un comercio.",
+    "last_merchant_admin": "El comercio necesita al menos una persona administradora.",
+    "branding_not_enabled": "La identidad de marca propia no está activa en este comercio.",
+    "branding_not_found": "Este comercio no tiene una identidad de marca propia.",
+    "logo_too_large": "Ese archivo pesa demasiado. Usa un logo de menos de 512 KB.",
+    "logo_type_mismatch": "Ese archivo no es una imagen PNG, WebP o SVG. Expórtalo de nuevo e inténtalo otra vez.",
+    "logo_dimensions": "El logo debe medir entre 64 y 4096 píxeles por lado.",
+    "logo_unsafe": "Ese SVG trae scripts, enlaces o contenido incrustado. Usa un dibujo simple o un PNG.",
+    "logo_upload_not_found": "La subida no llegó. Elige el archivo otra vez.",
+    "logo_upload_unavailable": "La subida de logos no está disponible ahora. Inténtalo más tarde.",
+    "entitlement_not_found": "No encontramos ese premio.",
+    "no_entitlement_available": "Este cliente no tiene premios disponibles.",
+    "entitlement_already_redeemed": "Ese premio ya se canjeó.",
+    "entitlement_expired": "Ese premio ya venció.",
+    "entitlement_not_available": "Ese premio ya no está disponible.",
+    "operation_not_found": "No encontramos ese registro.",
+    "void_not_allowed": "Tu rol no permite anular este registro.",
+    "operation_already_voided": "Ese registro ya estaba anulado.",
+    "operation_has_returns": "Ese registro tiene devoluciones: no se puede anular.",
+    "redemption_not_found": "No encontramos ese canje en tus locales.",
+    "redemption_already_reversed": "Ese canje ya se había deshecho.",
+    "reversal_window_closed": "Ya pasó el plazo para deshacer este canje.",
+    "card_not_found": "No encontramos esa tarjeta.",
+    "program_has_no_rules": "Este programa todavía no tiene reglas publicadas.",
+    "adjustment_below_zero": "El ajuste dejaría la tarjeta con menos de cero sellos.",
+    "contact_in_use": "Ese contacto ya pertenece a otra cuenta.",
+    "recovery_invalid": "La recuperación venció o ya se usó. Empieza de nuevo.",
+    "segment_not_found": "Ese segmento no existe o ya no está.",
+    "segment_rules_invalid": "Las condiciones del segmento están incompletas. Revísalas e inténtalo de nuevo.",
+    "segment_standard_read_only": "Los segmentos estándar no se pueden cambiar. Duplícalo para tener uno que puedas editar.",
+    "segment_archived": "Ese segmento está archivado.",
+    "proposed_action_not_found": "Esa acción no existe o no te corresponde verla.",
+    "approval_not_permitted": "No puedes decidir sobre esta acción. Puede hacerlo un administrador del comercio, o alguien a quien le dio un límite de aprobación.",
+    "approval_limit_exceeded": "El costo estimado supera tu límite de aprobación. Tiene que aprobarla un administrador del comercio.",
+    "approval_cost_unknown": "El costo estimado es desconocido, así que solo un administrador del comercio puede aprobarla.",
+    "proposed_action_not_pending": "Esta acción ya no espera una decisión.",
+    "proposed_action_expired": "Esta acción venció antes de que alguien decidiera.",
+    "content_hash_stale": "La acción cambió desde que la abriste. Revísala de nuevo antes de decidir.",
+    "rejection_reason_required": "Di por qué la rechazas.",
+    "link_not_found": "No encontramos este enlace.",
+    "link_expired": "Este enlace venció."
+  },
+  "segments": {
+    "standard": {
+      "new": {
+        "name": "Nuevos",
+        "rule": "Se inscribieron en los últimos 30 días"
+      },
+      "active": {
+        "name": "Activos",
+        "rule": "Al menos una visita o compra en los últimos 30 días"
+      },
+      "loyal": {
+        "name": "Leales",
+        "rule": "Todos los clientes en la etapa Leal"
+      },
+      "vip": {
+        "name": "VIP",
+        "rule": "El 10 % de clientes que más aportó en los últimos 90 días"
+      },
+      "at_risk": {
+        "name": "En riesgo",
+        "rule": "Todos los clientes en la etapa En riesgo"
+      },
+      "lost": {
+        "name": "Perdidos",
+        "rule": "Todos los clientes en la etapa Perdido"
+      },
+      "referrers": {
+        "name": "Referidores",
+        "rule": "Trajeron al menos a un amigo que compró"
+      },
+      "birthdays_this_month": {
+        "name": "Cumpleañeros del mes",
+        "rule": "Cumplen años este mes (solo quienes lo compartieron)"
+      }
+    },
+    "vipBasis": {
+      "net_recorded_revenue": "Ordenado por ventas registradas: el {coverage} de las compras tiene monto.",
+      "operation_count": "Ordenado por visitas y compras: solo el {coverage} de las compras tiene monto, muy poco para ordenar por ventas.",
+      "noPurchases": "Ordenado por visitas y compras: no hubo compras en los últimos {days} días."
+    },
+    "stages": {
+      "enrolled": "Inscrito",
+      "first_operation": "Primera visita",
+      "repeat": "Volvió",
+      "recurrent": "Recurrente",
+      "loyal": "Leal",
+      "at_risk": "En riesgo",
+      "lost": "Perdido",
+      "reactivated": "Reactivado"
+    },
+    "sources": {
+      "location_qr": "con el QR del local",
+      "referral": "por un amigo",
+      "campaign": "por una campaña",
+      "assisted": "en el mostrador"
+    },
+    "conditions": {
+      "journey_stage": {
+        "is": "En la etapa {stages}",
+        "is_not": "Fuera de la etapa {stages}"
+      },
+      "days_since_last_operation": {
+        "min": "Su última visita o compra fue hace {min, plural, one {# día} other {# días}} o más",
+        "max": "Su última visita o compra fue hace {max, plural, one {# día} other {# días}} o menos",
+        "between": "Su última visita o compra fue hace entre {min} y {max} días"
+      },
+      "operation_count": {
+        "min": "{min, plural, one {# visita o compra} other {# visitas o compras}} o más en los últimos {days} días",
+        "max": "{max, plural, one {# visita o compra} other {# visitas o compras}} o menos en los últimos {days} días",
+        "between": "Entre {min} y {max} visitas o compras en los últimos {days} días"
+      },
+      "net_recorded_revenue": {
+        "min": "Gastó {min} o más en los últimos {days} días",
+        "max": "Gastó {max} o menos en los últimos {days} días",
+        "between": "Gastó entre {min} y {max} en los últimos {days} días"
+      },
+      "last_operation_location": "Vino por última vez a {locations}",
+      "visited_location": "Ha venido a {locations}",
+      "someLocation": "un local",
+      "enrollment_source": "Se inscribió {sources}",
+      "enrollment_date": {
+        "withinDays": "Se inscribió {days, plural, one {en el último día} other {en los últimos # días}}",
+        "from": "Se inscribió desde el {from}",
+        "to": "Se inscribió hasta el {to}",
+        "between": "Se inscribió entre el {from} y el {to}"
+      },
+      "birthday": {
+        "this_month": "Cumple años este mes",
+        "next_days": "Cumple años {days, plural, one {hoy} other {en los próximos # días}}"
+      },
+      "stamp_balance": "{min, plural, one {# sello} other {# sellos}} o más en su tarjeta",
+      "has_available_reward": "Tiene un premio por canjear",
+      "is_referrer": "Trajo al menos a un amigo que compró",
+      "has_communications_consent": "Aceptó recibir mensajes",
+      "top_customers": "El {percent} % de clientes que más aportó en los últimos {days} días",
+      "unknown": "Una condición que esta versión no sabe mostrar"
+    },
+    "types": {
+      "journey_stage": "Está en una etapa",
+      "days_since_last_operation": "No ha venido en … días",
+      "operation_count": "Ha venido … veces en … días",
+      "net_recorded_revenue": "Ha gastado … en … días",
+      "visited_location": "Ha venido a un local",
+      "last_operation_location": "Vino por última vez a un local",
+      "birthday": "Cumple años",
+      "stamp_balance": "Tiene … sellos o más",
+      "has_available_reward": "Tiene un premio por canjear",
+      "top_customers": "Está entre los que más aportan",
+      "is_referrer": "Trajo a un amigo que compró",
+      "enrollment_date": "Se inscribió hace poco o en unas fechas",
+      "enrollment_source": "Cómo se inscribió",
+      "has_communications_consent": "Aceptó recibir mensajes"
+    },
+    "journeySettings": {
+      "repeat": "Segunda visita o compra",
+      "recurrent": "{min} visitas o compras o más en {days} días",
+      "loyal": "{min} visitas o compras o más en {days} días, o completó una tarjeta en ese plazo",
+      "at_risk": "{days} días sin venir",
+      "lost": "{days} días sin venir",
+      "vip": "El 10 % que más aportó en 90 días; por visitas si menos de la mitad de las compras tiene monto",
+      "referrers": "Trajo al menos a un amigo que compró"
+    }
+  },
+  "optOut": {
+    "title": "¿Dejar de recibir mensajes de {brand}?",
+    "body": "No te enviarán más promociones ni novedades por WhatsApp ni SMS. Tu tarjeta y tus sellos siguen igual.",
+    "allMerchants": "Dejar de recibir mensajes de todos los comercios Fomenta",
+    "allMerchantsHint": "Ningún comercio donde tienes tarjeta te escribirá.",
+    "stop": "Dejar de recibir mensajes de {brand}",
+    "stopping": "Un momento…",
+    "doneTitle": "Listo, ya no recibirás mensajes de {brand}",
+    "doneAllTitle": "Listo, ya no recibirás mensajes de ningún comercio Fomenta",
+    "doneBody": "Tu tarjeta sigue activa. Si cambias de opinión, puedes volver a activarlos cuando quieras.",
+    "settingsLink": "Ir a Cuenta y privacidad",
+    "expiredTitle": "Este enlace venció",
+    "expiredBody": "Los enlaces para dejar de recibir mensajes duran 90 días. Responde BAJA a cualquier mensaje o cámbialo en tu cuenta.",
+    "notFound": "No encontramos este enlace. Revisa que esté completo, o responde BAJA a cualquier mensaje."
+  },
+  "locationForm": {
+    "createTitle": "Agregar local",
+    "editTitle": "Editar {name}",
+    "notFound": "No encontramos ese local en este comercio.",
+    "choose": "Elegir",
+    "sections": {
+      "identity": "Local",
+      "place": "Ubicación",
+      "placeHint": "Dónde está el local. Las ubicaciones vienen de la configuración del país.",
+      "hours": "Horario",
+      "hoursHint": "Hora local. Deja un día sin horario si el local cierra ese día."
+    },
+    "brand": "Marca",
+    "brandFixed": "La marca de un local no se cambia.",
+    "name": "Nombre del local",
+    "nameHint": "Cómo lo distingue la clientela, por ejemplo \"Barrio Escalante\".",
+    "category": "Categoría",
+    "status": "Estado",
+    "statusHint": "Un local cerrado deja de aparecer para la clientela.",
+    "levels": {
+      "province": "Provincia",
+      "canton": "Cantón",
+      "district": "Distrito",
+      "region": "Región"
+    },
+    "address": "Dirección",
+    "addressHint": "Opcional. Como se da en Costa Rica: \"200 m norte de la iglesia\".",
+    "coordinates": "Coordenadas",
+    "coordinatesHint": "Latitud y longitud. En Google Maps, haz clic derecho en el local y copia los números.",
+    "checkMap": "Revisar el punto en el mapa",
+    "hours": {
+      "closed": "Cerrado",
+      "open": "Abrir este día",
+      "addPeriod": "Agregar horario",
+      "copyMonday": "Copiar el lunes a toda la semana",
+      "opens": "{day}: abre",
+      "closes": "{day}: cierra",
+      "to": "a",
+      "remove": "Quitar horario",
+      "midnightHint": "Si cierra a medianoche, escribe 00:00 como hora de cierre.",
+      "problems": {
+        "incomplete": "Completa la hora de apertura y la de cierre.",
+        "closes_before_opens": "La hora de cierre tiene que ser después de la de apertura.",
+        "overlap": "Los horarios de este día se traslapan."
+      }
+    },
+    "errors": {
+      "brand": "Elige la marca del local.",
+      "name": "Escribe el nombre del local.",
+      "category": "Elige una categoría.",
+      "area": "Elige al menos la provincia.",
+      "coordinates": "Pega las coordenadas como \"9.9281, -84.0907\"."
+    },
+    "submit": "Agregar local",
+    "created": "Local {name} agregado",
+    "saved": "Cambios en {name} guardados",
+    "noMerchant": "Tu cuenta todavía no está asociada a un comercio activo.",
+    "adminsOnly": "Solo quien administra el comercio puede agregar locales.",
+    "readOnly": "Solo quien administra el comercio puede cambiar este local.",
+    "reviewFields": "Revisa los campos marcados.",
+    "statusValues": {
+      "active": "Abierto",
+      "closed": "Cerrado"
+    }
+  },
+  "locationQr": {
+    "title": "Código QR del local",
+    "description": "La clientela lo escanea para ver la marca y unirse. Imprímelo y ponlo a la vista en el mostrador.",
+    "label": "Código QR para unirse en {name}",
+    "empty": "Este local todavía no tiene código QR.",
+    "generate": "Generar código QR",
+    "generated": "Código QR generado",
+    "downloadPdf": "Descargar PDF para imprimir",
+    "downloadPng": "Descargar imagen PNG",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "issuedOn": "Generado el {date}",
+    "deactivate": "Desactivar",
+    "deactivateTitle": "¿Desactivar este código QR?",
+    "deactivateBody": "Dejará de funcionar de inmediato, también en lo que ya está impreso. No se puede volver a activar: si lo necesitas, genera uno nuevo e imprímelo.",
+    "deactivateConfirm": "Desactivar código QR",
+    "deactivated": "Código QR desactivado",
+    "history": "{count, plural, one {# código anterior desactivado} other {# códigos anteriores desactivados}}",
+    "emptyAskAdmin": "Este local todavía no tiene código QR. Pídele a quien administra que lo genere."
+  },
+  "brandIdentity": {
+    "off": "Inactiva",
+    "custom": "Propia",
+    "fomentaLook": "Estilo de Fomenta",
+    "lastChange": "Último cambio: {who}, {date}",
+    "neverChanged": "Todavía usa el estilo de Fomenta.",
+    "someone": "una persona del equipo",
+    "fomenta": "el equipo de Fomenta",
+    "system": "el sistema",
+    "adminsOnly": "Solo quien administra el comercio puede cambiarla.",
+    "color": "Color",
+    "colorHint": "El fondo de tu tarjeta y de los botones principales.",
+    "colorPicker": "Elegir color",
+    "colorInvalid": "Usa el formato #rrggbb, por ejemplo #1f5f3a.",
+    "saveColor": "Guardar color",
+    "colorSaved": "Color guardado",
+    "colorCleared": "Color quitado",
+    "contrastLow": "Con este color, el texto de la tarjeta y de los botones queda con un contraste de {ratio}:1, por debajo del mínimo recomendado (4.5:1). Prueba un tono más claro o más oscuro.",
+    "contrastLight": "Es un color claro ({ratio}:1 sobre blanco). Para textos sobre fondo blanco usamos una versión más oscura, así se lee bien.",
+    "logo": "Logo",
+    "logoHint": "PNG, WebP o SVG, de hasta 512 KB y al menos 64 píxeles por lado. Mejor con fondo transparente.",
+    "uploadLogo": "Subir logo",
+    "replaceLogo": "Cambiar logo",
+    "removeLogo": "Quitar logo",
+    "logoSaved": "Logo actualizado",
+    "logoRemoved": "Logo quitado",
+    "logoType": "Elige una imagen PNG, WebP o SVG.",
+    "logoSize": "Ese archivo pesa más de 512 KB.",
+    "reset": "Volver al estilo de Fomenta",
+    "resetDone": "Tu marca volvió al estilo de Fomenta",
+    "preview": {
+      "card": "Tarjeta de la clientela",
+      "signIn": "Inicio de sesión",
+      "reward": "Café gratis",
+      "signInTitle": "Inicia sesión",
+      "signInButton": "Entrar"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "l3-panaderia",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "4bc0d6274d974d0c959793c081da0829",
+  "prompt": "Inside a modern neighbourhood bakery-café: a baker in a plain linen apron sets a fresh tray of golden croissants into a glass display case beside sourdough loaves on walnut shelves; behind, a wall of warm mustard-yellow glazed tiles (the bakery's own colour), a few customers softly blurred in the background. Realistic documentary-style photograph, the same visual world as a warm, modern specialty café in San José, Costa Rica: soft natural mid-morning daylight from large black steel-framed windows mixed with warm brass pendant light, real textures and natural imperfections (wood grain, worn stone, real people), rich true colours, shot on a full-frame cinema camera, 35mm lens, shallow depth of field, not a 3D render, not a showroom. Vertical 4:5 composition. No text, no letters, no numbers, no logos, no signage, no menu boards, no brand names, no emblem, no QR code, no watermark anywhere.",
+  "inputs": [],
+  "generatedAt": "2026-11-21T17:59:50.480Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1200px wide, WebP q80"
+}

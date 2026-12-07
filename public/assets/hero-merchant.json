@@ -1,0 +1,11 @@
+{
+  "id": "hero-merchant",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "6c99680187d5593bfb42b3b4e77f4a28",
+  "ratio": "4:5",
+  "prompt": "Banknote intaglio line engraving vignette, the kind printed on currency and old stock certificates. Single ink: pure black linework on a pure white background. Fine parallel hatching, cross-hatching and stipple build every tone; no grey wash, no colour, no gradients, no photographic shading. Crisp, even line weight like a steel engraving, high detail, elegant and calm. The subject is isolated and its edges dissolve into white paper in an oval vignette. No text, no letters, no numbers, no logos, no frame, no border, no signature.\n\nSubject: Portrait of a cheerful Costa Rican woman in her fifties who runs a small neighbourhood soda, wearing an apron, standing behind a wooden counter and pressing a small rubber stamp onto a paper loyalty card held in her other hand. Behind her: shelves with glass jars, a traditional chorreador cloth coffee filter on its wooden stand, a hanging fern. Three-quarter view, bust and hands.",
+  "generatedAt": "2026-11-20T19:06:45.107Z",
+  "creditsConsumed": 18,
+  "processing": "luminance → alpha ink mask, radial edge fade, WebP"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "l3-soda",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "6a78196e50843067334d34f9ba286a39",
+  "prompt": "Inside a modern neighbourhood soda (a Costa Rican diner) in San José: on a warm coffee-brown wooden counter, a freshly served casado plate with rice, black beans, sweet fried plantain, salad and grilled chicken beside a tall glass of fresh fruit drink; the cook in a plain apron is softly out of focus behind; coffee-brown wood and cream walls (the soda's own colour), a hanging fern, daylight from the street. Realistic documentary-style photograph, the same visual world as a warm, modern specialty café in San José, Costa Rica: soft natural mid-morning daylight from large black steel-framed windows mixed with warm brass pendant light, real textures and natural imperfections (wood grain, worn stone, real people), rich true colours, shot on a full-frame cinema camera, 35mm lens, shallow depth of field, not a 3D render, not a showroom. Vertical 4:5 composition. No text, no letters, no numbers, no logos, no signage, no menu boards, no brand names, no emblem, no QR code, no watermark anywhere.",
+  "inputs": [],
+  "generatedAt": "2026-11-21T17:59:51.239Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1200px wide, WebP q80"
+}

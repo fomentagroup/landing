@@ -1,0 +1,2055 @@
+/*
+ * /landing3, "Bajando al mostrador". A big, warm café: honed stone, cream walls, walnut, a jade
+ * tile wall and brass. The hero descends to the counter; the page lives on the stone. Scoped under
+ * `.l3` so /landing1 and /landing2 keep their own worlds. Design package: apps/landing/LANDING3.md.
+ */
+
+html:has(.l3),
+body:has(.l3) {
+  background: #f3f0ea;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html:has(.l3) {
+  scroll-padding-top: 88px;
+}
+
+.l3 {
+  --canvas: #f3f0ea;
+  --panel: #fbf9f5;
+  --sunk: #ebe6dd;
+  --walnut: #241913;
+  --walnut-2: #33251c;
+  --walnut-3: #3f2f25;
+  --accent: #0d6a4f;
+  --accent-hover: #0a5640;
+  --accent-muted: rgba(13, 106, 79, 0.14);
+  --accent-glow: #5fc39b;
+  --brass: #a8772b;
+  --ink: #1c1814;
+  --ink-2: #5d544b;
+  --line: rgba(28, 24, 20, 0.12);
+  --line-strong: #8b8178;
+  --on-walnut: #f3ede2;
+  --on-walnut-2: #c9bba8;
+  --hero-ink: #f6f1e8;
+  --scrim-rgb: 20, 13, 9;
+  --tshadow:
+    0 1px 2px rgba(20, 13, 9, 0.9), 0 3px 12px rgba(20, 13, 9, 0.6),
+    0 10px 44px rgba(20, 13, 9, 0.7);
+
+  --f-display: var(--font-l3-display), 'Onest', system-ui, sans-serif;
+  --f-body: var(--font-onest), system-ui, sans-serif;
+  --f-mono: var(--font-l3-mono), ui-monospace, monospace;
+
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --step-head: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --step-hero: clamp(2.75rem, 1.2rem + 4.6vw, 5.75rem);
+
+  --gutter: clamp(16px, 3vw, 48px);
+  --section: clamp(104px, 11vw, 184px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--step-body);
+  line-height: 1.55;
+  overflow-x: clip;
+  animation: l3-page-in 0.7s var(--ease-out) both;
+}
+
+@keyframes l3-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.l3 ::selection {
+  background: rgba(13, 106, 79, 0.22);
+  color: var(--ink);
+}
+
+.l3 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.l3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.l3-skip {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-out);
+}
+.l3-skip:focus-visible {
+  transform: none;
+}
+
+#main:focus {
+  outline: none;
+}
+
+.l3-wrap {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--f-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-shadow: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.15s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 8px 24px -10px rgba(13, 106, 79, 0.7);
+}
+.l3-btn:hover {
+  background: var(--accent-hover);
+}
+.l3-btn:active {
+  transform: scale(0.97);
+}
+.l3-btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.l3-btn--ghost {
+  background: rgba(246, 241, 232, 0.1);
+  color: var(--hero-ink);
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 232, 0.55);
+  backdrop-filter: blur(8px);
+}
+.l3-btn--ghost:hover {
+  background: rgba(246, 241, 232, 0.2);
+}
+.l3-btn--small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+.l3-btn--wide {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Nav: a floating walnut-glass bar, legible over the footage and over the stone
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(1240px, 100% - 2 * var(--gutter));
+  min-height: 60px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  background: rgba(36, 25, 19, 0.62);
+  color: var(--on-walnut);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 237, 226, 0.12),
+    0 12px 32px -18px rgba(20, 13, 9, 0.6);
+  transform: translateX(-50%);
+}
+.l3-nav-mark {
+  color: var(--on-walnut);
+  border-radius: 999px;
+}
+.l3-nav-links {
+  display: flex;
+  gap: 4px;
+  margin-inline: auto;
+}
+.l3-nav-links a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--on-walnut-2);
+  font-size: 0.9375rem;
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+.l3-nav-links a:hover {
+  color: var(--on-walnut);
+  background: rgba(243, 237, 226, 0.08);
+}
+.l3-nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.l3-lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(243, 237, 226, 0.1);
+}
+.l3-lang[data-pending='true'] {
+  opacity: 0.6;
+}
+.l3-lang button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--on-walnut-2);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+.l3-lang button[aria-pressed='true'] {
+  background: var(--on-walnut);
+  color: var(--walnut);
+}
+
+@media (max-width: 900px) {
+  .l3-nav-links {
+    display: none;
+  }
+  .l3-nav-end {
+    margin-left: auto;
+  }
+}
+@media (max-width: 420px) {
+  .l3-nav {
+    gap: 8px;
+    padding-left: 14px;
+  }
+  .l3-nav .l3-lang {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Environment: one fixed layer behind the page (window light over stone, grain, motes)
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-env {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.l3-env-light {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(40% 36% at 30% 30%, rgba(255, 236, 200, 0.55), transparent 70%),
+    radial-gradient(36% 40% at 74% 64%, rgba(13, 106, 79, 0.07), transparent 70%);
+}
+.l3-env-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.l3-mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(168, 119, 43, 0.5);
+  filter: blur(1px);
+  opacity: 0.45;
+}
+.l3-env.is-live .l3-env-light {
+  animation: l3-drift 90s var(--ease-in-out) -30s infinite alternate;
+}
+.l3-env.is-live .l3-mote {
+  animation: l3-float calc(20s + var(--i) * 2.3s) linear calc(var(--i) * -3.1s) infinite;
+}
+@keyframes l3-drift {
+  to {
+    transform: translate3d(9%, 6%, 0) rotate(4deg);
+  }
+}
+@keyframes l3-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(28px, -120px, 0);
+    opacity: 0;
+  }
+}
+
+.l3-paused *,
+.l3-paused *::before,
+.l3-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Hero: the pinned stage, the cover-fit frame, the poster, the scrubbed video
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-hero {
+  position: relative;
+  height: 560vh;
+  background: var(--walnut);
+}
+.l3-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hero-ink);
+}
+
+/* The frame keeps the footage's exact aspect (1928×1072) and covers the viewport, so anything
+   placed in it by percentage (the QR on the counter card) stays glued to the picture. */
+.l3-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 100vh * 1.79851);
+  aspect-ratio: 1928 / 1072;
+  transform: translate(-50%, -50%);
+}
+.l3-poster,
+.l3-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.l3-poster {
+  background-color: var(--walnut);
+  background-size: cover;
+  background-position: center;
+}
+.l3-video {
+  object-fit: cover;
+  opacity: 0;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: opacity 0.6s var(--ease-out);
+}
+.l3-stage.video-ready .l3-video {
+  opacity: 1;
+}
+.l3-stage.video-failed .l3-video {
+  display: none;
+}
+/* Without the video the counter still crossfades in under the second half of the journey. */
+.l3-poster--end {
+  opacity: 0;
+}
+.l3-stage.video-failed .l3-poster--end {
+  opacity: var(--late, 0);
+}
+
+/* Layer 1: the global base scrim, always on, darkest at the bright windows and under the nav. */
+.l3-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(var(--scrim-rgb), 0.5) 0%, rgba(var(--scrim-rgb), 0) 18%),
+    linear-gradient(
+      90deg,
+      rgba(var(--scrim-rgb), 0.7) 0%,
+      rgba(var(--scrim-rgb), 0.6) 34%,
+      rgba(var(--scrim-rgb), 0.4) 50%,
+      rgba(var(--scrim-rgb), 0) 68%
+    ),
+    radial-gradient(
+      ellipse 120% 90% at 50% 45%,
+      rgba(var(--scrim-rgb), 0) 40%,
+      rgba(var(--scrim-rgb), 0.45) 100%
+    );
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Bands: paced in scroll distance; opacity and --k (assembly) are written by the drive loop
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-band {
+  position: absolute;
+  left: clamp(24px, 6.5vw, 112px);
+  top: 50%;
+  z-index: 2;
+  width: min(600px, 44vw);
+  isolation: isolate;
+  opacity: 0;
+  transform: translateY(-50%);
+  text-shadow: var(--tshadow);
+  --scrim: 0.72;
+}
+/* Band 1 opens on screen; its words assemble once on load (the drive loop's load ramp). */
+.l3-band--1 {
+  opacity: 1;
+  --k: 0;
+  --scrim: 0.74;
+}
+@media (scripting: none) {
+  .l3-band--1 {
+    --k: 1;
+  }
+}
+.l3-band--4 {
+  top: max(15vh, 104px);
+  transform: none;
+  --scrim: 0.72;
+}
+
+/* Layer 2: the per-band scrim deepens only while its band is on. */
+.l3-band::before {
+  content: '';
+  position: absolute;
+  inset: -36% -38% -36% -26%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(0.3 + 0.7 * var(--k, 1));
+  background: radial-gradient(
+    ellipse 66% 62% at 40% 50%,
+    rgba(var(--scrim-rgb), var(--scrim)) 0%,
+    rgba(var(--scrim-rgb), calc(var(--scrim) * 0.72)) 52%,
+    rgba(var(--scrim-rgb), 0) 80%
+  );
+}
+
+.l3-kicker {
+  margin-bottom: 18px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hero-ink);
+  opacity: 0.86;
+}
+.l3-band-title {
+  max-width: 13ch;
+  font-family: var(--f-display);
+  font-size: var(--step-hero);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--hero-ink);
+  text-wrap: balance;
+}
+.l3-band-body {
+  max-width: 34ch;
+  margin-top: 22px;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: rgba(246, 241, 232, 0.92);
+  text-wrap: pretty;
+}
+.l3-band-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.l3-split {
+  display: inline;
+}
+.l3-split .w {
+  display: inline-block;
+}
+
+/* Band 1, drift-down: the camera is descending, so the words settle down into place. */
+.l3-drift .w {
+  --kc: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.8, 1);
+  opacity: var(--kc);
+  transform: translateY(calc((1 - var(--kc)) * -26px));
+}
+.l3-drift .l3-band-body,
+.l3-drift .l3-kicker {
+  opacity: clamp(0, (var(--k, 0) - 0.35) * 2.4, 1);
+}
+
+/* Band 2, blur-to-sharp: the lamp's glow clears as the words come into focus. */
+.l3-blur {
+  display: grid;
+}
+.l3-blur > * {
+  grid-area: 1 / 1;
+}
+.l3-blur-soft {
+  filter: blur(10px);
+  opacity: calc(1 - var(--k, 0));
+}
+.l3-blur-sharp {
+  opacity: var(--k, 0);
+}
+.l3-band--2 .l3-band-body {
+  opacity: clamp(0, (var(--k, 0) - 0.4) * 2.2, 1);
+}
+
+/* Band 3, approach-from-depth: arriving at the counter. */
+.l3-depth .w {
+  --kc: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.6, 1);
+  opacity: var(--kc);
+  transform: scale(calc(0.82 + 0.18 * var(--kc)));
+  transform-origin: 0 70%;
+}
+.l3-depth .l3-band-body {
+  opacity: clamp(0, (var(--k, 0) - 0.45) * 2.4, 1);
+  transform: translateY(calc((1 - clamp(0, (var(--k, 0) - 0.45) * 2.4, 1)) * 10px));
+}
+
+/* Band 4, word-by-word rise into a staged settle: headline, then subline, then the buttons. */
+.l3-rise .w {
+  --kc: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.6, 1);
+  opacity: var(--kc);
+  transform: translateY(calc((1 - var(--kc)) * 22px));
+}
+.l3-rise .l3-kicker {
+  opacity: clamp(0, var(--k, 0) * 3, 1);
+}
+.l3-rise .l3-ks {
+  --ks: clamp(0, (var(--k, 0) - 0.66) * 4, 1);
+  opacity: var(--ks);
+  transform: translateY(calc((1 - var(--ks)) * 12px));
+}
+.l3-rise .l3-kb {
+  --kb: clamp(0, (var(--k, 0) - 0.78) * 5, 1);
+  opacity: var(--kb);
+  transform: translateY(calc((1 - var(--kb)) * 12px));
+}
+
+/* Loader ring, then an honest scroll cue. */
+.l3-loader {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  transform: translateX(-50%);
+  color: var(--hero-ink);
+}
+.l3-loader > * {
+  grid-area: 1 / 1;
+}
+.l3-ring {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+  transition: opacity 0.5s var(--ease-out);
+}
+.l3-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.l3-ring-track {
+  stroke: rgba(246, 241, 232, 0.22);
+}
+.l3-ring-fill {
+  stroke: var(--hero-ink);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+.l3-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: var(--tshadow);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.l3-cue svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l3-stage.video-ready .l3-ring,
+.l3-stage.video-failed .l3-ring {
+  opacity: 0;
+}
+.l3-stage.video-ready .l3-cue,
+.l3-stage.video-failed .l3-cue {
+  opacity: 1;
+}
+.l3-stage.video-ready .l3-cue svg,
+.l3-stage.video-failed .l3-cue svg {
+  animation: l3-nudge 2.4s var(--ease-in-out) -0.6s infinite;
+}
+.l3-stage.cue-off .l3-loader {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+@keyframes l3-nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+@media (max-height: 560px) {
+  .l3-loader {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The counter card: the real QR, printed onto the blank card in the footage
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-cardface {
+  position: absolute;
+  left: 64.35%;
+  top: 55.1%;
+  width: 7.5%;
+  height: 18.8%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  container-type: inline-size;
+  color: #141110;
+}
+.l3-stage .l3-cardface {
+  opacity: var(--settle, 0);
+}
+.l3-qr {
+  position: relative;
+  display: block;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  cursor: pointer;
+  mix-blend-mode: multiply;
+}
+.l3-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #141110;
+}
+/* A generous invisible hit area around a small printed code. */
+.l3-qr::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+}
+.l3-cardface-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4cqw;
+  font-family: var(--f-body);
+  font-size: 9cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+}
+.l3-cardface-mark svg {
+  width: 14cqw;
+  height: auto;
+}
+.l3-cardface-mark circle {
+  fill: #0d6a4f;
+  stroke: #0d6a4f;
+}
+.l3-cardface-mark circle + circle {
+  fill: none;
+  stroke: #141110;
+}
+
+/* The pulse ring and the cue invite the tap only while the counter is open and idle. */
+.l3-cardface::after {
+  content: '';
+  position: absolute;
+  inset: -9% -14%;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 2px var(--accent-glow),
+    0 0 24px 2px rgba(95, 195, 155, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.l3-tap {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(20, 13, 9, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 232, 0.22);
+  backdrop-filter: blur(10px);
+  color: var(--hero-ink);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.l3-tap::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: rgba(20, 13, 9, 0.62);
+}
+.l3-stage .l3-qr {
+  pointer-events: none;
+}
+.l3-stage.is-settled .l3-qr {
+  pointer-events: auto;
+}
+.l3-stage.is-settled .l3-cardface[data-step='idle']::after,
+.l3-static .l3-cardface[data-step='idle']::after {
+  animation: l3-pulse 2.6s var(--ease-out) -0.8s infinite;
+}
+.l3-stage.is-settled .l3-cardface[data-step='idle'] .l3-tap,
+.l3-static .l3-cardface[data-step='idle'] .l3-tap {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@keyframes l3-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The customer's phone
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-phone {
+  z-index: 4;
+  color: var(--ink);
+  font-family: var(--f-body);
+}
+.l3-phone--stage {
+  position: absolute;
+  right: clamp(20px, 4vw, 72px);
+  bottom: 0;
+  width: clamp(236px, 19vw, 296px);
+  aspect-ratio: 9 / 17;
+  padding: 12px 12px 0;
+  border-radius: 40px 40px 0 0;
+  background: #141110;
+  box-shadow:
+    inset 0 0 0 1px rgba(246, 241, 232, 0.14),
+    0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  transform: translateY(104%);
+  transition: transform 0.75s var(--ease-out);
+}
+.l3-phone--stage[data-open='true'] {
+  transform: translateY(12%);
+}
+.l3-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px 30px 0 0;
+  background: var(--panel);
+}
+.l3-phone--stage .l3-phone-screen::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 34%;
+  height: 22px;
+  border-radius: 999px;
+  background: #141110;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.l3-viewfinder,
+.l3-wallet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+.l3-viewfinder {
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #1d1915;
+  color: var(--hero-ink);
+  opacity: 0;
+}
+.l3-phone[data-step='scanning'] .l3-viewfinder {
+  opacity: 1;
+}
+.l3-viewfinder-box {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+}
+.l3-viewfinder-box i {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border: 3px solid var(--accent-glow);
+}
+.l3-viewfinder-box i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 10px 0 0 0;
+}
+.l3-viewfinder-box i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 10px 0 0;
+}
+.l3-viewfinder-box i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 10px;
+}
+.l3-viewfinder-box i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 10px 0;
+}
+/* The scan line rides a box as tall as its travel, so translateY(100%) is exactly top to bottom. */
+.l3-viewfinder-box b {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 86%;
+}
+.l3-viewfinder-box b::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-glow);
+  box-shadow: 0 0 16px 2px rgba(95, 195, 155, 0.7);
+}
+.l3-phone[data-step='scanning'] .l3-viewfinder-box b {
+  animation: l3-scanline 1.05s var(--ease-in-out) both;
+}
+@keyframes l3-scanline {
+  to {
+    transform: translateY(100%);
+  }
+}
+.l3-viewfinder-label {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.l3-wallet {
+  gap: 10px;
+  padding: 46px 14px 14px;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.l3-phone[data-step='card'] .l3-wallet,
+.l3-phone[data-step='stamped'] .l3-wallet {
+  opacity: 1;
+  transform: none;
+}
+.l3-wallet-card {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 16px 14px 14px;
+  border-radius: 16px;
+  background: var(--brand);
+  color: #f6efe6;
+  box-shadow: 0 14px 28px -16px rgba(20, 13, 9, 0.8);
+}
+.l3-wallet-sample {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(246, 239, 230, 0.16);
+  font-family: var(--f-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.l3-wallet-name {
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.l3-wallet-progress {
+  font-size: 0.8125rem;
+  color: rgba(246, 239, 230, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+.l3-wallet-note {
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.l3-wallet-left {
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.l3-wallet-again {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+.l3-phone[data-step='stamped'] .l3-wallet-again {
+  opacity: 1;
+  transition-delay: 0.5s, 0s;
+}
+.l3-wallet-again:hover {
+  background: #e2dbd0;
+}
+
+/* Stamp slots: the Fomenta mark's two circles, filled (earned) and drawn (to go). */
+.l3-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.l3-slots li {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.45;
+}
+.l3-slots li[data-on] {
+  background: currentColor;
+  opacity: 1;
+}
+.l3-wallet-card .l3-slots li[data-on] {
+  background: #f6efe6;
+  box-shadow: inset 0 0 0 3px rgba(168, 119, 43, 0.85);
+}
+.l3-slots li[data-new] {
+  animation: l3-stamp-in 0.42s var(--ease-out) both;
+}
+@keyframes l3-stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Static hero (the five gates below decide who gets it)
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-static {
+  display: none;
+  padding: 104px var(--gutter) 56px;
+  background: var(--walnut);
+  color: var(--on-walnut);
+}
+.l3-static-copy {
+  max-width: 640px;
+}
+.l3-static .l3-kicker {
+  color: var(--on-walnut-2);
+  opacity: 1;
+}
+.l3-static-title {
+  max-width: 12ch;
+  font-family: var(--f-display);
+  font-size: clamp(2.75rem, 1.6rem + 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.l3-static-body {
+  max-width: 34ch;
+  margin-top: 16px;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--on-walnut-2);
+}
+/* A crop around the counter, so the card stays large enough to tap on a phone. */
+.l3-static-frame {
+  position: relative;
+  margin-top: 28px;
+  aspect-ratio: 1.43;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(243, 237, 226, 0.1);
+}
+.l3-static-inner {
+  position: absolute;
+  left: -54.8%;
+  top: -23.1%;
+  width: 161.3%;
+  height: 128.2%;
+}
+.l3-static-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.l3-static .l3-tap {
+  font-size: 0.6875rem;
+}
+.l3-phone--static {
+  position: relative;
+  margin-top: 14px;
+  height: 252px;
+}
+.l3-phone--static .l3-phone-screen {
+  border-radius: 18px;
+}
+.l3-phone--static .l3-wallet {
+  gap: 8px;
+  padding: 14px;
+}
+/* On the still hero the card is a wide strip: all ten Stamps in one row. */
+.l3-phone--static .l3-wallet-card {
+  gap: 8px;
+  padding: 14px;
+}
+.l3-phone--static .l3-slots {
+  grid-template-columns: repeat(10, minmax(0, 26px));
+  gap: 5px;
+}
+.l3-phone-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  transition: opacity 0.3s var(--ease-out);
+}
+.l3-phone--static[data-open='true'] .l3-phone-hint {
+  opacity: 0;
+}
+.l3-static-cta {
+  margin-top: 20px;
+}
+.l3-static-cta .l3-btn {
+  width: 100%;
+}
+
+@media (max-width: 720px),
+  (orientation: portrait) and (max-width: 1024px),
+  (orientation: portrait) and (pointer: coarse),
+  (orientation: landscape) and (pointer: coarse) and (max-height: 560px),
+  (prefers-reduced-motion: reduce) {
+  .l3-hero {
+    display: none;
+  }
+  .l3-static {
+    display: block;
+  }
+}
+@media (min-width: 721px) {
+  .l3-static {
+    padding-top: 128px;
+  }
+  .l3-static-frame,
+  .l3-phone--static,
+  .l3-static-cta {
+    max-width: 720px;
+  }
+  .l3-static-cta .l3-btn {
+    width: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Sections below the hero
+ * ------------------------------------------------------------------------------------------- */
+
+.l3-section {
+  position: relative;
+  padding-block: var(--section);
+}
+
+.l3-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.l3-label svg {
+  width: 26px;
+  height: auto;
+  overflow: visible;
+}
+.l3-label-fill {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.l3-label-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+}
+.l3-label--light {
+  color: var(--on-walnut-2);
+}
+.l3-label--light .l3-label-fill {
+  fill: var(--accent-glow);
+}
+.js .l3-label .l3-label-fill {
+  transform: scale(0.2);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease-out) 0.15s,
+    opacity 0.3s var(--ease-out) 0.15s;
+}
+.js .l3-label .l3-label-ring {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s var(--ease-in-out) 0.35s;
+}
+.js .l3-label.is-in .l3-label-fill {
+  transform: none;
+  opacity: 1;
+}
+.js .l3-label.is-in .l3-label-ring {
+  stroke-dashoffset: 0;
+}
+
+.l3-title {
+  max-width: 18ch;
+  font-family: var(--f-display);
+  font-size: var(--step-head);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.l3-lede {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: var(--step-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Entrances: start states are prefixed with the container so they win the cascade. */
+.l3.js [data-in] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.l3.js [data-in].is-in {
+  opacity: 1;
+  transform: none;
+}
+.l3.js .l3-label[data-in] {
+  transform: none;
+}
+
+/* --- S1 · How it works: one track, three equal steps -------------------------------------- */
+
+.l3-steps {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.l3-track {
+  position: absolute;
+  top: 22px;
+  left: 3%;
+  width: 94%;
+  height: 24px;
+  overflow: visible;
+}
+.l3-track path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+.l3-step-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+}
+.l3-step {
+  display: flex;
+  flex-direction: column;
+}
+.l3-step-n {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 26px;
+  border-radius: 50%;
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition:
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out);
+}
+.l3-step h3 {
+  max-width: 18ch;
+  font-family: var(--f-display);
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+.l3-step > p {
+  max-width: 36ch;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.l3-frag {
+  display: grid;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.l3-frag > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 212px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 18px 40px -30px rgba(28, 24, 20, 0.45);
+  font-size: 0.9375rem;
+}
+.l3-frag-kicker {
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.l3-frag-ask {
+  font-weight: 500;
+}
+.l3-frag-field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+.l3-frag-field em {
+  font-style: normal;
+  color: var(--ink-2);
+}
+.l3-frag-who {
+  font-weight: 600;
+}
+.l3-frag-button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.l3-frag-done {
+  color: var(--accent);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.l3-frag-reward {
+  background: var(--brand) !important;
+  color: #f6efe6;
+  box-shadow: 0 18px 40px -26px rgba(28, 24, 20, 0.7) !important;
+}
+.l3-frag-reward .l3-slots {
+  grid-template-columns: repeat(5, 28px);
+  gap: 8px;
+}
+.l3-frag-reward .l3-slots li[data-on] {
+  background: #f6efe6;
+  box-shadow: inset 0 0 0 3px rgba(168, 119, 43, 0.85);
+}
+.l3-frag-ready {
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.l3-frag-button--light {
+  background: #f6efe6;
+  color: var(--walnut);
+}
+
+/* Living element: once the line has reached it, the last step's Stamp glows softly. */
+.l3-step:last-child .l3-step-n {
+  position: relative;
+}
+.l3-step:last-child .l3-step-n::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 22px rgba(13, 106, 79, 0.35);
+  opacity: 0;
+}
+.l3-how.is-live .l3-step:last-child .l3-step-n::after {
+  animation: l3-glow 4.6s var(--ease-in-out) -1.4s infinite;
+}
+@keyframes l3-glow {
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 860px) {
+  .l3-track {
+    display: none;
+  }
+  .l3-step-list {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .l3-frag > div {
+    min-height: 0;
+  }
+}
+
+/* --- S2 · Cards: a staggered gallery, each photo carrying its own card --------------------- */
+
+.l3-cards-head {
+  max-width: 760px;
+}
+.l3-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.l3-shot:nth-child(2) {
+  margin-top: clamp(40px, 7vw, 112px);
+}
+.l3-shot:nth-child(3) {
+  margin-top: clamp(16px, 3vw, 48px);
+}
+.l3-shot figure {
+  position: relative;
+}
+.l3-shot-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background: var(--sunk);
+}
+.l3-shot-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.4s var(--ease-out);
+}
+.l3.js .l3-shot.is-in .l3-shot-photo img {
+  transform: none;
+}
+.l3-mini-card {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: -96px auto 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  box-shadow: 0 20px 40px -22px rgba(20, 13, 9, 0.75);
+}
+.l3-mini-card strong {
+  font-family: var(--f-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+/* Fixed-size slots, five to a row, so every card is the same height whatever its reward. */
+.l3-mini-card .l3-slots {
+  grid-template-columns: repeat(5, 22px);
+  gap: 6px;
+}
+.l3-mini-reward {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+.l3-mini-count {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+/* Living element: each card's newest Stamp breathes. */
+.l3-cards.is-live .l3-mini-card .l3-slots li[data-on]:not(:has(+ li[data-on])) {
+  animation: l3-breathe 4.8s var(--ease-in-out) calc(var(--i, 0) * -1.3s) infinite;
+}
+.l3-shot-kind {
+  margin-top: 14px;
+  padding-left: 4px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .l3-gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 440px;
+  }
+  .l3-shot:nth-child(n) {
+    margin-top: 0;
+  }
+}
+
+/* --- S3 · Clients: the one walnut section, copy beside the list -------------------------- */
+
+.l3-clients {
+  background: var(--walnut);
+  color: var(--on-walnut);
+}
+.l3-clients .l3-lede {
+  color: var(--on-walnut-2);
+}
+.l3-clients-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+.l3-list {
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--walnut-2);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 237, 226, 0.08),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  font-size: 0.9375rem;
+}
+.l3-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 14px 14px;
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.l3-list-sample {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(243, 237, 226, 0.1);
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-walnut-2);
+}
+.l3-list-cols,
+.l3-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 14px;
+}
+.l3-list-cols {
+  padding-block: 4px 8px;
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-walnut-2);
+}
+.l3-list-cols span:last-child {
+  grid-column: 3 / 5;
+}
+.l3-row {
+  border-radius: 14px;
+  background: var(--walnut-3);
+}
+.l3-row + .l3-row {
+  margin-top: 6px;
+}
+.l3-row-who {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.l3-row-who i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(95, 195, 155, 0.18);
+  color: var(--accent-glow);
+  font-style: normal;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+.l3-row-stamps {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--on-walnut-2);
+  font-variant-numeric: tabular-nums;
+}
+.l3-row-stamps b {
+  position: relative;
+  width: 44px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(243, 237, 226, 0.14);
+  overflow: hidden;
+  align-self: center;
+}
+.l3-row-stamps b::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent-glow);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+}
+.l3-row-last {
+  color: var(--on-walnut-2);
+  white-space: nowrap;
+}
+.l3-row-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.l3-row[data-tone='near'] .l3-row-status {
+  background: rgba(95, 195, 155, 0.16);
+  color: var(--accent-glow);
+}
+.l3-row[data-tone='often'] .l3-row-status {
+  background: rgba(243, 237, 226, 0.1);
+  color: var(--on-walnut);
+}
+.l3-row[data-tone='gone'] .l3-row-status {
+  background: rgba(232, 160, 120, 0.16);
+  color: #eab08f;
+}
+.l3.js .l3-list .l3-row {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(0.25s + var(--i, 0) * 120ms);
+}
+.l3.js .l3-list.is-in .l3-row {
+  opacity: 1;
+  transform: none;
+}
+/* The one living element here: the "near the reward" row breathes. */
+.l3-clients.is-live .l3-row[data-tone='near'] .l3-row-status {
+  animation: l3-breathe 5s var(--ease-in-out) -1.2s infinite;
+}
+@keyframes l3-breathe {
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 960px) {
+  .l3-clients-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .l3-list-cols {
+    display: none;
+  }
+  .l3-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  .l3-row-last {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 38px;
+    font-size: 0.8125rem;
+  }
+  .l3-row-stamps {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .l3-row-status {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+/* --- S4 · Questions: sticky title, accordion beside it --------------------------------------- */
+
+.l3-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+.l3-faq-head {
+  position: sticky;
+  top: 112px;
+}
+.l3-faq-list {
+  display: grid;
+  gap: 10px;
+}
+.l3-q {
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.25s var(--ease-out);
+}
+.l3-q[open] {
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 16px 32px -24px rgba(28, 24, 20, 0.4);
+}
+.l3-q summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 20px;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  list-style: none;
+}
+.l3-q summary::-webkit-details-marker {
+  display: none;
+}
+.l3-q summary svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease-out);
+}
+.l3-q[open] summary svg {
+  transform: rotate(180deg);
+}
+.l3-q p {
+  max-width: 58ch;
+  padding: 0 20px 20px;
+  color: var(--ink-2);
+}
+.l3-q[open] p {
+  animation: l3-answer 0.35s var(--ease-out) both;
+}
+@keyframes l3-answer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 860px) {
+  .l3-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .l3-faq-head {
+    position: static;
+  }
+}
+
+/* --- S5 · Reserve: the counter again, the form over it ------------------------------------- */
+
+.l3-close {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section);
+  color: var(--ink);
+}
+.l3-close-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.l3-close-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 60%;
+}
+/* Living element: the counter photo drifts in very slowly. */
+.l3-close.is-live .l3-close-photo img {
+  animation: l3-push 40s var(--ease-in-out) -8s infinite alternate;
+}
+@keyframes l3-push {
+  to {
+    transform: scale(1.05) translate3d(-1%, 0, 0);
+  }
+}
+.l3-close-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--scrim-rgb), 0.7) 0%,
+    rgba(var(--scrim-rgb), 0.35) 55%,
+    rgba(var(--scrim-rgb), 0.15) 100%
+  );
+}
+.l3-close-panel {
+  width: min(520px, 100%);
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+.l3-close-panel .l3-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+}
+.l3-close-panel .l3-lede {
+  font-size: 1.0625rem;
+}
+
+.l3-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+.l3-field {
+  display: grid;
+  gap: 6px;
+}
+.l3-field label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.l3-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+.l3-input:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.l3-input span {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.l3-input input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--ink);
+  caret-color: var(--accent);
+}
+.l3-input input:focus {
+  outline: none;
+}
+.l3-input input::placeholder {
+  color: #8b8178;
+}
+.l3-input:has(input[aria-invalid='true']) {
+  box-shadow: inset 0 0 0 2px #b42318;
+}
+.l3-form-error {
+  color: #b42318;
+  font-size: 0.9375rem;
+}
+.l3-form-fine {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.l3-done {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--accent-muted);
+  color: var(--ink);
+  font-weight: 500;
+}
+.l3-done svg {
+  flex: none;
+  width: 28px;
+  transform: translateY(4px);
+}
+.l3-done circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.l3-done circle + circle {
+  fill: none;
+  stroke: var(--ink);
+}
+
+/* --- Footer ------------------------------------------------------------------------------- */
+
+.l3-footer {
+  padding-block: 40px;
+  background: var(--walnut);
+  color: var(--on-walnut-2);
+  font-size: 0.9375rem;
+}
+.l3-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+.l3-footer-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--on-walnut);
+}
+.l3-footer-brand > span:last-child {
+  color: var(--on-walnut-2);
+}
+.l3-footer-links {
+  display: flex;
+  gap: 20px;
+}
+.l3-footer-links a {
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 187, 168, 0.4);
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease-out);
+}
+.l3-footer-links a:hover {
+  color: var(--on-walnut);
+}
+.l3-footer-end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Touch targets and reduced motion -------------------------------------------------------- */
+
+@media (pointer: coarse) {
+  .l3-btn,
+  .l3-lang button,
+  .l3-wallet-again {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .l3-nav-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l3 *,
+  .l3 *::before,
+  .l3 *::after {
+    animation: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+  .l3.js [data-in],
+  .l3.js .l3-list .l3-row {
+    opacity: 1;
+    transform: none;
+  }
+  .l3.js .l3-label .l3-label-fill {
+    opacity: 1;
+    transform: none;
+  }
+  .l3.js .l3-label .l3-label-ring,
+  .l3-track path {
+    stroke-dashoffset: 0;
+  }
+  .l3.js .l3-shot-photo img {
+    transform: none;
+  }
+  .l3-slots li[data-new] {
+    animation: none;
+  }
+}

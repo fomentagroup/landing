@@ -1,0 +1,11 @@
+{
+  "id": "vignette-cafe",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "d09ef9995eb89b2b5a82d17e5653dd61",
+  "ratio": "1:1",
+  "prompt": "Banknote intaglio line engraving vignette, the kind printed on currency and old stock certificates. Single ink: pure black linework on a pure white background. Fine parallel hatching, cross-hatching and stipple build every tone; no grey wash, no colour, no gradients, no photographic shading. Crisp, even line weight like a steel engraving, high detail, elegant and calm. The subject is isolated and its edges dissolve into white paper in an oval vignette. No text, no letters, no numbers, no logos, no frame, no border, no signature.\n\nSubject: A small corner cafetería in a Costa Rican town: low building with a corrugated tin roof and wooden eaves, open wooden door, a bicycle leaning on the wall, potted plants and a bench outside.",
+  "generatedAt": "2026-11-20T19:06:43.281Z",
+  "creditsConsumed": 18,
+  "processing": "luminance → alpha ink mask, radial edge fade, WebP"
+}

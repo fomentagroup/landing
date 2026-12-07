@@ -1,0 +1,11 @@
+{
+  "id": "l3-barberia",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "52c82c95048bcdd8c7edb9feed10d272",
+  "prompt": "Inside a modern barbershop: a barber in a plain black apron trims the hair of a seated customer with clippers, seen in three-quarter view from the side; matte black walls and black leather barber chairs (the shop's own colour), warm walnut shelves with plain unlabelled bottles, a large window with daylight on one side. No mirrors facing the camera. Realistic documentary-style photograph, the same visual world as a warm, modern specialty café in San José, Costa Rica: soft natural mid-morning daylight from large black steel-framed windows mixed with warm brass pendant light, real textures and natural imperfections (wood grain, worn stone, real people), rich true colours, shot on a full-frame cinema camera, 35mm lens, shallow depth of field, not a 3D render, not a showroom. Vertical 4:5 composition. No text, no letters, no numbers, no logos, no signage, no menu boards, no brand names, no emblem, no QR code, no watermark anywhere.",
+  "inputs": [],
+  "generatedAt": "2026-11-21T17:59:38.432Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1200px wide, WebP q80"
+}

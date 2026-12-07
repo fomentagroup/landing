@@ -1,0 +1,11 @@
+{
+  "id": "l2-restaurant",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "641722cbc37dc8d7c2a2c00e7d82b125",
+  "ratio": "16:9",
+  "prompt": "Editorial lifestyle photograph of a modern, design-led business in a city (San José, Costa Rica), contemporary interior, clean materials (light wood, concrete, white tile, black steel), natural daylight with warm practical lighting, true colours, shot on a 35mm lens, shallow depth of field. Polished and current, not rustic, not artisanal, not a small-town shop. No text, no letters, no signs with words, no logos, no brand names, no screens showing content, no watermark.\n\nSubject: The counter of a modern casual restaurant at lunchtime: a polished concrete counter with a plated bowl of food and a glass of iced tea, a small acrylic stand holding a square black and white QR code, pendant lights above, cooks in black aprons working at the open kitchen pass behind, softly out of focus.",
+  "generatedAt": "2026-11-20T22:50:36.842Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1600px wide, WebP, colour kept"
+}

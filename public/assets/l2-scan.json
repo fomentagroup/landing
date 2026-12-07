@@ -1,0 +1,11 @@
+{
+  "id": "l2-scan",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "22224cc4c3ea3622c77d007764fc90fc",
+  "ratio": "4:5",
+  "prompt": "Editorial lifestyle photograph of a modern, design-led business in a city (San José, Costa Rica), contemporary interior, clean materials (light wood, concrete, white tile, black steel), natural daylight with warm practical lighting, true colours, shot on a 35mm lens, shallow depth of field. Polished and current, not rustic, not artisanal, not a small-town shop. No text, no letters, no signs with words, no logos, no brand names, no screens showing content, no watermark.\n\nSubject: Over-the-shoulder view of a young professional holding a smartphone up to a small square QR code stand on the counter of a modern café; the phone screen is turned away from the camera; city street visible through the window, shallow depth of field.",
+  "generatedAt": "2026-11-20T22:50:36.311Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1600px wide, WebP, colour kept"
+}

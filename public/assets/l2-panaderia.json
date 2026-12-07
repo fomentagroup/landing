@@ -1,0 +1,11 @@
+{
+  "id": "l2-panaderia",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "ee774a3940899e7f0f463574ee677821",
+  "ratio": "4:5",
+  "prompt": "Editorial lifestyle photograph of a modern, design-led business in a city (San José, Costa Rica), contemporary interior, clean materials (light wood, concrete, white tile, black steel), natural daylight with warm practical lighting, true colours, shot on a 35mm lens, shallow depth of field. Polished and current, not rustic, not artisanal, not a small-town shop. No text, no letters, no signs with words, no logos, no brand names, no screens showing content, no watermark.\n\nSubject: The display counter of a modern bakery-café: croissants, pastries and sourdough loaves neatly arranged on clean shelves and in a glass case, minimalist interior, a staff member in a linen apron placing a fresh tray.",
+  "generatedAt": "2026-11-20T22:53:34.866Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1600px wide, WebP, colour kept"
+}

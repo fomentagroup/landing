@@ -1,0 +1,11 @@
+{
+  "id": "counter-scene",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "71b730e805991d49f6ace3ce7bbd3c6e",
+  "ratio": "3:2",
+  "prompt": "Banknote intaglio line engraving vignette, the kind printed on currency and old stock certificates. Single ink: pure black linework on a pure white background. Fine parallel hatching, cross-hatching and stipple build every tone; no grey wash, no colour, no gradients, no photographic shading. Crisp, even line weight like a steel engraving, high detail, elegant and calm. The subject is isolated and its edges dissolve into white paper in an oval vignette. No text, no letters, no numbers, no logos, no frame, no border, no signature.\n\nSubject: The wooden counter of a small Costa Rican bakery: on the counter a little standing sign printed with a square QR code, a smartphone resting beside it, a tablet on a stand, a service bell. Behind the counter a glass display case full of bread rolls and pastries, baskets of bread on shelves.",
+  "generatedAt": "2026-11-20T19:09:05.510Z",
+  "creditsConsumed": 18,
+  "processing": "luminance → alpha ink mask, radial edge fade, WebP"
+}

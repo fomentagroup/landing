@@ -1,0 +1,11 @@
+{
+  "id": "l2-cafe",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "dae673c82c9ab73eb3d9a344f090508e",
+  "ratio": "4:5",
+  "prompt": "Editorial lifestyle photograph of a modern, design-led business in a city (San José, Costa Rica), contemporary interior, clean materials (light wood, concrete, white tile, black steel), natural daylight with warm practical lighting, true colours, shot on a 35mm lens, shallow depth of field. Polished and current, not rustic, not artisanal, not a small-town shop. No text, no letters, no signs with words, no logos, no brand names, no screens showing content, no watermark.\n\nSubject: A barista in a modern specialty coffee shop pouring steamed milk into a latte beside a stainless espresso machine; minimal interior with light wood and white tiles, large windows onto a city street, morning light.",
+  "generatedAt": "2026-11-20T22:51:07.248Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1600px wide, WebP, colour kept"
+}

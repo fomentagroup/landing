@@ -1,0 +1,506 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "search": "Search",
+    "retry": "Try again",
+    "undo": "Undo",
+    "viewAll": "View all",
+    "export": "Export",
+    "actions": "Actions",
+    "actionsFor": "Actions for {name}",
+    "signOut": "Sign out",
+    "language": "Language",
+    "languages": {
+      "es-CR": "Español",
+      "en": "English"
+    },
+    "today": "Today",
+    "sampleData": "Sample data",
+    "countOf": "{shown} of {total}"
+  },
+  "ui": {
+    "loading": "Loading",
+    "retry": "Try again",
+    "close": "Close",
+    "choose": "Choose",
+    "openMenu": "Open menu",
+    "mainNav": "Main",
+    "missing": "No data",
+    "otpDigit": "Digit {index} of {length}",
+    "stampCard": {
+      "label": "{merchant} card",
+      "summary": "{required, plural, one {# stamp} other {# stamps}} · {reward}",
+      "progress": "{filled} of {required} stamps",
+      "ready": "Your {reward} is ready",
+      "left": "<b>{left, plural, one {1 stamp} other {# stamps}}</b> to go for {reward}"
+    },
+    "stampStrip": {
+      "label": "{name} card",
+      "progress": "{filled} of {required} stamps",
+      "left": "<b>{left, plural, one {1 stamp} other {# stamps}}</b> to go for {reward}",
+      "ready": "{reward} ready to redeem"
+    },
+    "memberCode": {
+      "label": "Customer code at {merchant}: {code}",
+      "hint": "Show it at the till to collect your stamps"
+    },
+    "routeError": {
+      "title": "This screen could not be shown",
+      "body": "Something failed while opening it. Try again; if it keeps happening, go to the start and open it again.",
+      "retry": "Try again",
+      "home": "Go to the start"
+    }
+  },
+  "staffAuth": {
+    "backToSignIn": "Back to sign in",
+    "reasons": {
+      "expired": "Your session ended. Sign in again to continue where you were.",
+      "signed_out": "You signed out."
+    },
+    "credentials": {
+      "title": "Sign in",
+      "body": "Use the email your invitation was sent to.",
+      "email": "Email",
+      "password": "Password",
+      "missing": "Enter your email and password.",
+      "submit": "Sign in",
+      "invitationOnly": "Accounts are created by invitation only. If you don't have one, ask whoever manages your team."
+    },
+    "invitation": {
+      "title": "Create your password",
+      "body": "You've been invited to Fomenta. Choose a password for your account.",
+      "password": "New password",
+      "passwordHint": "At least {min} characters. A long phrase is safer and easier to remember.",
+      "confirmation": "Repeat the password",
+      "tooShort": "The password needs at least {min} characters.",
+      "mismatch": "The passwords don't match.",
+      "submit": "Create account",
+      "invalidTitle": "This link doesn't work",
+      "invalidBody": "Open the full link from your invitation. If it expired or you already used it, ask for a new one."
+    },
+    "mfa": {
+      "title": "Confirm it's you",
+      "body": "Enter the 6-digit code from your authenticator app.",
+      "code": "Code",
+      "useRecoveryCode": "Lost my app: use a recovery code",
+      "recoveryTitle": "Use a recovery code",
+      "recoveryBody": "Enter one of the codes you saved when you set up your account. Each one works once.",
+      "recoveryCode": "Recovery code",
+      "recoverySubmit": "Sign in",
+      "useAuthenticator": "Use the authenticator app",
+      "fewCodesLeft": "{count, plural, =0 {You used your last recovery code.} one {You have # recovery code left.} other {You have # recovery codes left.}} Ask support to reset your verification."
+    },
+    "enroll": {
+      "title": "Protect your account",
+      "body": "Your account needs two-step verification. Set it up once with an authenticator app such as Google Authenticator, Microsoft Authenticator or 1Password.",
+      "scan": "1. Scan this code with the app",
+      "qrLabel": "QR code to add your Fomenta account to the authenticator app",
+      "cantScan": "Can't scan it?",
+      "typeKey": "Add the account by hand with this key:",
+      "code": "2. Enter the 6-digit code the app shows"
+    },
+    "recoveryCodes": {
+      "title": "Save your recovery codes",
+      "body": "If you lose your phone, each of these {count} codes lets you sign in once. You won't see them again: keep them somewhere safe, such as your password manager.",
+      "listLabel": "Recovery codes",
+      "copy": "Copy",
+      "copied": "Codes copied",
+      "copyFailed": "We couldn't copy them. Download them or write them down.",
+      "download": "Download",
+      "fileHeader": "Fomenta recovery codes. Each code works once.",
+      "confirm": "I saved my codes somewhere safe",
+      "continue": "Continue"
+    },
+    "session": {
+      "checking": "Checking your session",
+      "failedTitle": "We couldn't open your session",
+      "retry": "Try again",
+      "useAnotherAccount": "Sign in with another account",
+      "wrongAccount": {
+        "fomenta_operator": {
+          "title": "This isn't a Fomenta team account",
+          "body": "{email} is a Merchant account. The Command Center is for the Fomenta team only."
+        },
+        "staff_member": {
+          "title": "This isn't a Merchant account",
+          "body": "{email} is a Fomenta team account. Use the Command Center."
+        }
+      }
+    },
+    "account": {
+      "mfaOn": "Two-step verification on",
+      "mfaOff": "No two-step verification"
+    },
+    "poweredBy": "Powered by Fomenta"
+  },
+  "problems": {
+    "unknown": "Something went wrong. Please try again.",
+    "unknownWithReference": "Something went wrong. If it happens again, share this reference with support: {requestId}",
+    "network_error": "You're offline. Check your connection and try again.",
+    "internal_error": "Something went wrong on our side. Please try again in a moment.",
+    "validation_failed": "Check the highlighted fields and try again.",
+    "bad_request": "We couldn't process that request.",
+    "unauthenticated": "Your session ended. Please sign in again.",
+    "unauthorized": "Your session ended. Please sign in again.",
+    "forbidden": "You don't have permission to do this.",
+    "not_found": "We couldn't find what you're looking for.",
+    "conflict": "Someone changed this at the same time. Reload and try again.",
+    "too_many_requests": "Too many attempts. Wait a few minutes and try again.",
+    "idempotency_key_required": "We couldn't process that request. Please try again.",
+    "idempotency_key_invalid": "We couldn't process that request. Please try again.",
+    "cursor_invalid": "The list changed. Load it again.",
+    "limit_invalid": "The list changed. Load it again.",
+    "invalid_credentials": "The email or password doesn't match. After 5 failed attempts the account is locked for 15 minutes.",
+    "invalid_challenge": "The sign-in expired. Start again.",
+    "invalid_mfa_code": "That code doesn't match. Use the latest one from your authenticator app. After 5 failed attempts the account is locked for 15 minutes.",
+    "invalid_recovery_code": "That recovery code isn't valid or was already used. Each code works once.",
+    "invalid_refresh_token": "Your session ended. Please sign in again.",
+    "mfa_not_enrolled": "Set up your authenticator app first.",
+    "mfa_already_enrolled": "Your authenticator app is already set up.",
+    "invitation_invalid": "The invitation expired or was already used. Ask for a new one.",
+    "account_exists": "An account with that email already exists. Sign in with it.",
+    "weak_password": "Choose a longer password that's harder to guess.",
+    "invalid_phone": "That number doesn't look right. Check the digits.",
+    "invalid_code": "That code doesn't match. Check the latest message or ask for a new one.",
+    "otp_unavailable": "We couldn't send the code right now. Try again in a few minutes.",
+    "country_not_configured": "Fomenta isn't available in that country yet.",
+    "country_not_found": "Fomenta isn't available in that country yet.",
+    "consent_version_not_current": "The terms were updated. Review and accept them again.",
+    "consent_version_not_found": "We couldn't find those terms. Reload the page.",
+    "assisted_enrollment_disabled": "Assisted enrollment isn't turned on for this business.",
+    "assisted_enrollment_invalid": "This code expired or was already used. Ask for a new one at the till.",
+    "not_a_customer": "You haven't joined this business yet.",
+    "member_code_not_found": "That code doesn't belong to a customer of this business.",
+    "capture_limit_reached": "This customer already reached the limit here recently. Try again later.",
+    "merchant_not_found": "We couldn't find this business.",
+    "merchant_suspended": "This business is paused.",
+    "role_not_allowed": "Your role doesn't allow this.",
+    "support_access_required": "You need approved support access to see customer data.",
+    "support_access_not_found": "We couldn't find that support access.",
+    "support_access_active": "That person already has active support access to this merchant.",
+    "not_a_fomenta_operator": "That email doesn't belong to a Fomenta team account.",
+    "operator_only": "Only the Fomenta team can do this.",
+    "brand_name_taken": "A brand with that name already exists.",
+    "brand_not_found": "We couldn't find that brand.",
+    "location_closed": "That location is closed.",
+    "amount_required": "This program has a minimum purchase: enter the purchase amount.",
+    "closing_staff_member_not_found": "That person isn't part of this business's team.",
+    "external_reference_taken": "That invoice number is already recorded.",
+    "brand_has_program": "That brand already has a loyalty program.",
+    "program_not_found": "We couldn't find that loyalty program.",
+    "program_name_taken": "There is already a loyalty program with that name.",
+    "program_rule_version_conflict": "Someone just published a new version. Review it and try again.",
+    "location_not_found": "We couldn't find that location.",
+    "location_qr_not_found": "We couldn't find that QR code.",
+    "location_qr_deactivated": "That QR code is deactivated. Generate a new one.",
+    "category_not_found": "Choose a category from the list.",
+    "administrative_area_not_found": "Choose a place from the list.",
+    "membership_not_found": "We couldn't find that person on the team.",
+    "already_a_member": "That person is already on the team.",
+    "operator_cannot_be_staff": "A Fomenta account can't join a business's team.",
+    "last_merchant_admin": "The business needs at least one admin.",
+    "branding_not_enabled": "Custom branding is not active for this business.",
+    "branding_not_found": "This business has no custom branding.",
+    "logo_too_large": "That file is too heavy. Use a logo under 512 KB.",
+    "logo_type_mismatch": "That file is not a PNG, WebP or SVG image. Export it again and retry.",
+    "logo_dimensions": "The logo must be between 64 and 4096 pixels on each side.",
+    "logo_unsafe": "That SVG has scripts, links or embedded content. Use a plain drawing or a PNG.",
+    "logo_upload_not_found": "The upload did not arrive. Try choosing the file again.",
+    "logo_upload_unavailable": "Logo uploads are not available right now. Try again later.",
+    "entitlement_not_found": "We couldn't find that reward.",
+    "no_entitlement_available": "This customer has no rewards available.",
+    "entitlement_already_redeemed": "That reward was already redeemed.",
+    "entitlement_expired": "That reward has expired.",
+    "entitlement_not_available": "That reward is no longer available.",
+    "operation_not_found": "We couldn't find that record.",
+    "void_not_allowed": "Your role can't void this record.",
+    "operation_already_voided": "That record was already voided.",
+    "operation_has_returns": "That record has returns, so it can't be voided.",
+    "redemption_not_found": "We couldn't find that redemption at your locations.",
+    "redemption_already_reversed": "That redemption was already undone.",
+    "reversal_window_closed": "The time to undo this redemption has passed.",
+    "card_not_found": "We couldn't find that card.",
+    "program_has_no_rules": "This program has no published rules yet.",
+    "adjustment_below_zero": "The adjustment would leave the card below zero stamps.",
+    "contact_in_use": "That contact already belongs to another account.",
+    "recovery_invalid": "The recovery expired or was already used. Start again.",
+    "segment_not_found": "That segment doesn't exist or was removed.",
+    "segment_rules_invalid": "The segment's conditions are incomplete. Check them and try again.",
+    "segment_standard_read_only": "Standard segments can't be changed. Duplicate it to make one you can edit.",
+    "segment_archived": "That segment is archived.",
+    "proposed_action_not_found": "That action doesn't exist or isn't yours to see.",
+    "approval_not_permitted": "You can't decide on this action. A Merchant Admin, or someone they gave an approval limit, can.",
+    "approval_limit_exceeded": "The estimated cost is over your approval limit. A Merchant Admin has to approve it.",
+    "approval_cost_unknown": "The estimated cost is unknown, so only a Merchant Admin can approve it.",
+    "proposed_action_not_pending": "This action is no longer waiting for a decision.",
+    "proposed_action_expired": "This action expired before anyone decided on it.",
+    "content_hash_stale": "The action changed since you opened it. Check it again before deciding.",
+    "rejection_reason_required": "Say why you reject it.",
+    "link_not_found": "We could not find this link.",
+    "link_expired": "This link has expired."
+  },
+  "segments": {
+    "standard": {
+      "new": {
+        "name": "New",
+        "rule": "Joined in the last 30 days"
+      },
+      "active": {
+        "name": "Active",
+        "rule": "At least one visit or purchase in the last 30 days"
+      },
+      "loyal": {
+        "name": "Loyal",
+        "rule": "Every customer in the Loyal stage"
+      },
+      "vip": {
+        "name": "VIP",
+        "rule": "The top 10% of customers over the last 90 days"
+      },
+      "at_risk": {
+        "name": "At risk",
+        "rule": "Every customer in the At risk stage"
+      },
+      "lost": {
+        "name": "Lost",
+        "rule": "Every customer in the Lost stage"
+      },
+      "referrers": {
+        "name": "Referrers",
+        "rule": "Brought at least one friend who bought"
+      },
+      "birthdays_this_month": {
+        "name": "Birthdays this month",
+        "rule": "Their birthday is this month (only customers who shared it)"
+      }
+    },
+    "vipBasis": {
+      "net_recorded_revenue": "Ranked by recorded sales: {coverage} of purchases have an amount.",
+      "operation_count": "Ranked by visits and purchases: only {coverage} of purchases have an amount, too few to rank by sales.",
+      "noPurchases": "Ranked by visits and purchases: no purchases in the last {days} days."
+    },
+    "stages": {
+      "enrolled": "Enrolled",
+      "first_operation": "First visit",
+      "repeat": "Came back",
+      "recurrent": "Recurrent",
+      "loyal": "Loyal",
+      "at_risk": "At risk",
+      "lost": "Lost",
+      "reactivated": "Reactivated"
+    },
+    "sources": {
+      "location_qr": "with the store QR",
+      "referral": "through a friend",
+      "campaign": "through a campaign",
+      "assisted": "at the counter"
+    },
+    "conditions": {
+      "journey_stage": {
+        "is": "In the {stages} stage",
+        "is_not": "Not in the {stages} stage"
+      },
+      "days_since_last_operation": {
+        "min": "Last visit or purchase {min, plural, one {# day} other {# days}} ago or more",
+        "max": "Last visit or purchase {max, plural, one {# day} other {# days}} ago or less",
+        "between": "Last visit or purchase between {min} and {max} days ago"
+      },
+      "operation_count": {
+        "min": "{min, plural, one {# visit or purchase} other {# visits or purchases}} or more in the last {days} days",
+        "max": "{max, plural, one {# visit or purchase} other {# visits or purchases}} or fewer in the last {days} days",
+        "between": "Between {min} and {max} visits or purchases in the last {days} days"
+      },
+      "net_recorded_revenue": {
+        "min": "Spent {min} or more in the last {days} days",
+        "max": "Spent {max} or less in the last {days} days",
+        "between": "Spent between {min} and {max} in the last {days} days"
+      },
+      "last_operation_location": "Last came to {locations}",
+      "visited_location": "Has come to {locations}",
+      "someLocation": "a location",
+      "enrollment_source": "Joined {sources}",
+      "enrollment_date": {
+        "withinDays": "Joined in the last {days, plural, one {day} other {# days}}",
+        "from": "Joined on or after {from}",
+        "to": "Joined on or before {to}",
+        "between": "Joined between {from} and {to}"
+      },
+      "birthday": {
+        "this_month": "Their birthday is this month",
+        "next_days": "Their birthday is in the next {days, plural, one {day} other {# days}}"
+      },
+      "stamp_balance": "{min, plural, one {# stamp} other {# stamps}} or more on their card",
+      "has_available_reward": "Has a reward to redeem",
+      "is_referrer": "Brought at least one friend who bought",
+      "has_communications_consent": "Agreed to receive messages",
+      "top_customers": "The top {percent}% of customers over the last {days} days",
+      "unknown": "A condition this version cannot show"
+    },
+    "types": {
+      "journey_stage": "Is in a stage",
+      "days_since_last_operation": "Hasn’t come in … days",
+      "operation_count": "Came … times in … days",
+      "net_recorded_revenue": "Spent … in … days",
+      "visited_location": "Has come to a location",
+      "last_operation_location": "Last came to a location",
+      "birthday": "Has a birthday",
+      "stamp_balance": "Has … stamps or more",
+      "has_available_reward": "Has a reward to redeem",
+      "top_customers": "Is among the top customers",
+      "is_referrer": "Brought a friend who bought",
+      "enrollment_date": "Joined recently or between dates",
+      "enrollment_source": "How they joined",
+      "has_communications_consent": "Agreed to receive messages"
+    },
+    "journeySettings": {
+      "repeat": "Second visit or purchase",
+      "recurrent": "{min} visits or purchases or more in {days} days",
+      "loyal": "{min} visits or purchases or more in {days} days, or completed a card in that time",
+      "at_risk": "{days} days without coming",
+      "lost": "{days} days without coming",
+      "vip": "The top 10% over 90 days; by visits when fewer than half of purchases have an amount",
+      "referrers": "Brought at least one friend who bought"
+    }
+  },
+  "optOut": {
+    "title": "Stop receiving messages from {brand}?",
+    "body": "You will get no more offers or news by WhatsApp or SMS. Your card and your stamps stay as they are.",
+    "allMerchants": "Stop receiving messages from every Fomenta business",
+    "allMerchantsHint": "No business where you have a card will write to you.",
+    "stop": "Stop messages from {brand}",
+    "stopping": "One moment…",
+    "doneTitle": "Done, you will no longer get messages from {brand}",
+    "doneAllTitle": "Done, you will no longer get messages from any Fomenta business",
+    "doneBody": "Your card is still active. If you change your mind, you can turn them back on at any time.",
+    "settingsLink": "Go to Account and privacy",
+    "expiredTitle": "This link has expired",
+    "expiredBody": "Links to stop messages last 90 days. Reply STOP to any message, or change it in your account.",
+    "notFound": "We could not find this link. Check that it is complete, or reply STOP to any message."
+  },
+  "locationForm": {
+    "createTitle": "Add location",
+    "editTitle": "Edit {name}",
+    "notFound": "We couldn't find that location in this business.",
+    "choose": "Choose",
+    "sections": {
+      "identity": "Location",
+      "place": "Place",
+      "placeHint": "Where the location is. Places come from the country's configuration.",
+      "hours": "Opening hours",
+      "hoursHint": "Local time. Leave a day empty if the location is closed that day."
+    },
+    "brand": "Brand",
+    "brandFixed": "A location's brand can't be changed.",
+    "name": "Location name",
+    "nameHint": "How customers tell it apart, for example \"Barrio Escalante\".",
+    "category": "Category",
+    "status": "Status",
+    "statusHint": "A closed location no longer shows to customers.",
+    "levels": {
+      "province": "Province",
+      "canton": "Canton",
+      "district": "District",
+      "region": "Region"
+    },
+    "address": "Address",
+    "addressHint": "Optional. As given locally: \"200 m north of the church\".",
+    "coordinates": "Coordinates",
+    "coordinatesHint": "Latitude and longitude. In Google Maps, right-click the location and copy the numbers.",
+    "checkMap": "Check the point on the map",
+    "hours": {
+      "closed": "Closed",
+      "open": "Open this day",
+      "addPeriod": "Add hours",
+      "copyMonday": "Copy Monday to the whole week",
+      "opens": "{day}: opens",
+      "closes": "{day}: closes",
+      "to": "to",
+      "remove": "Remove hours",
+      "midnightHint": "If it closes at midnight, enter 00:00 as the closing time.",
+      "problems": {
+        "incomplete": "Fill in both the opening and the closing time.",
+        "closes_before_opens": "The closing time must be after the opening time.",
+        "overlap": "This day's hours overlap."
+      }
+    },
+    "errors": {
+      "brand": "Choose the location's brand.",
+      "name": "Enter the location name.",
+      "category": "Choose a category.",
+      "area": "Choose at least the province.",
+      "coordinates": "Paste the coordinates as \"9.9281, -84.0907\"."
+    },
+    "submit": "Add location",
+    "created": "Location {name} added",
+    "saved": "Changes to {name} saved",
+    "noMerchant": "Your account is not linked to an active business yet.",
+    "adminsOnly": "Only the business admin can add locations.",
+    "readOnly": "Only the business admin can change this location.",
+    "reviewFields": "Check the highlighted fields.",
+    "statusValues": {
+      "active": "Open",
+      "closed": "Closed"
+    }
+  },
+  "locationQr": {
+    "title": "Location QR code",
+    "description": "Customers scan it to see the brand and join. Print it and put it where the counter can see it.",
+    "label": "QR code to join at {name}",
+    "empty": "This location doesn't have a QR code yet.",
+    "generate": "Generate QR code",
+    "generated": "QR code generated",
+    "downloadPdf": "Download PDF to print",
+    "downloadPng": "Download PNG image",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "issuedOn": "Generated on {date}",
+    "deactivate": "Deactivate",
+    "deactivateTitle": "Deactivate this QR code?",
+    "deactivateBody": "It stops working at once, including copies already printed. It can't be turned back on: if you need one, generate a new code and print it.",
+    "deactivateConfirm": "Deactivate QR code",
+    "deactivated": "QR code deactivated",
+    "history": "{count, plural, one {# earlier code deactivated} other {# earlier codes deactivated}}",
+    "emptyAskAdmin": "This location has no QR code yet. Ask your business admin to generate it."
+  },
+  "brandIdentity": {
+    "off": "Off",
+    "custom": "Custom",
+    "fomentaLook": "Fomenta's look",
+    "lastChange": "Last change: {who}, {date}",
+    "neverChanged": "Still in Fomenta's look.",
+    "someone": "a staff member",
+    "fomenta": "the Fomenta team",
+    "system": "the system",
+    "adminsOnly": "Only the business admin can change it.",
+    "color": "Colour",
+    "colorHint": "The background of your card and of the main buttons.",
+    "colorPicker": "Pick a colour",
+    "colorInvalid": "Use the #rrggbb format, for example #1f5f3a.",
+    "saveColor": "Save colour",
+    "colorSaved": "Colour saved",
+    "colorCleared": "Colour removed",
+    "contrastLow": "With this colour, text on the card and buttons has a contrast of {ratio}:1, below the recommended minimum (4.5:1). Try a lighter or darker shade.",
+    "contrastLight": "This is a light colour ({ratio}:1 on white). For text on white we use a darker version, so it stays readable.",
+    "logo": "Logo",
+    "logoHint": "PNG, WebP or SVG, up to 512 KB and at least 64 pixels on each side. Best with a transparent background.",
+    "uploadLogo": "Upload logo",
+    "replaceLogo": "Replace logo",
+    "removeLogo": "Remove logo",
+    "logoSaved": "Logo updated",
+    "logoRemoved": "Logo removed",
+    "logoType": "Choose a PNG, WebP or SVG image.",
+    "logoSize": "That file is over 512 KB.",
+    "reset": "Back to Fomenta's look",
+    "resetDone": "Your brand is back to Fomenta's look",
+    "preview": {
+      "card": "Customer's card",
+      "signIn": "Sign-in",
+      "reward": "Free coffee",
+      "signInTitle": "Sign in",
+      "signInButton": "Sign in"
+    }
+  }
+}

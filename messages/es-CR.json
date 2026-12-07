@@ -1,0 +1,521 @@
+{
+  "landing": {
+    "meta": {
+      "title": "Fomenta · Tu clientela, en tu propia moneda",
+      "description": "La tarjeta de sellos de tu negocio, en el celular de tus clientes. Únete a la lista de espera de la serie fundadora en Costa Rica."
+    },
+    "nav": {
+      "label": "Principal",
+      "how": "Cómo funciona",
+      "colour": "Tu marca",
+      "clients": "Tus clientes",
+      "language": "Idioma",
+      "join": "Unirme a la lista"
+    },
+    "note": {
+      "microtext": "FOMENTA · RED DE LEALTAD · COSTA RICA · ",
+      "series": "Serie fundadora",
+      "serial": "A 000001",
+      "title": "Tu clientela, en tu propia moneda.",
+      "lede": "Fomenta es la tarjeta de sellos de tu negocio, en el celular de tus clientes. Escanean tu QR, sumas el sello en segundos y cada visita les acerca su premio.",
+      "portraitAlt": "Grabado de una dueña de soda poniendo un sello en una tarjeta de cliente.",
+      "sample": "Ejemplo",
+      "merchant": "Soda La Esquina",
+      "reward": "10 sellos = un casado gratis",
+      "left": "{count, plural, =0 {¡Premio ganado!} one {Te falta # sello para tu casado gratis} other {Te faltan # sellos para tu casado gratis}}",
+      "progress": "{filled} de {required} sellos",
+      "stamp": "Sumar sello",
+      "reset": "Empezar otra tarjeta",
+      "redeemed": "Canjeado",
+      "redeemedNote": "Casado gratis",
+      "denomination": "sellos"
+    },
+    "form": {
+      "business": "Nombre de tu negocio",
+      "businessPlaceholder": "Soda La Esquina",
+      "whatsapp": "Tu WhatsApp",
+      "whatsappPlaceholder": "8888 8888",
+      "calling": "+506",
+      "submit": "Reservar mi lugar",
+      "sending": "Reservando…",
+      "fine": "Te escribimos solo para abrir tu cuenta. Sin spam.",
+      "errors": {
+        "business": "Escribe el nombre de tu negocio.",
+        "whatsapp": "Revisa el número: son 8 dígitos, como 8888 8888.",
+        "network": "No pudimos guardar tu lugar. Revisa tu conexión e inténtalo de nuevo."
+      },
+      "done": {
+        "title": "Tu lugar está reservado.",
+        "body": "Eres parte de la serie fundadora. Te escribimos al {phone} cuando abramos tu cuenta.",
+        "more": "Si nos cuentas un poco más, preparamos tu tarjeta antes:",
+        "kind": "¿Qué tipo de negocio es?",
+        "kinds": {
+          "soda": "Soda o restaurante",
+          "cafe": "Cafetería",
+          "bakery": "Panadería",
+          "beauty": "Barbería o salón",
+          "shop": "Tienda",
+          "other": "Otro"
+        },
+        "province": "Provincia",
+        "provincePlaceholder": "Elige una",
+        "locations": "¿Cuántos locales tienes?",
+        "locationsOptions": {
+          "one": "1",
+          "few": "2 o 3",
+          "many": "4 o más"
+        },
+        "send": "Enviar",
+        "skip": "Ahora no",
+        "thanks": "Gracias. Con eso tenemos lo necesario para preparar tu tarjeta."
+      }
+    },
+    "how": {
+      "title": "En el mostrador, un sello toma segundos.",
+      "lede": "Nada que instalar para tu cliente y nada que aprender para tu equipo.",
+      "sceneAlt": "Grabado de un cliente escaneando el código QR en el mostrador de una panadería.",
+      "steps": {
+        "scan": {
+          "title": "Tu cliente escanea el QR",
+          "body": "Lo pones en el mostrador. Su tarjeta se abre en el celular, sin descargar ninguna app."
+        },
+        "stamp": {
+          "title": "Tú tocas Sumar sello",
+          "body": "Buscas su código de cliente, tocas un botón y listo. Si te equivocas, lo deshaces."
+        },
+        "reward": {
+          "title": "Su tarjeta le dice cuánto falta",
+          "body": "“Te faltan 3 sellos para café gratis.” Esa frase lo trae de vuelta."
+        }
+      }
+    },
+    "colour": {
+      "title": "Tu tarjeta lleva tu nombre y tu color.",
+      "lede": "Tus clientes ven tu negocio, no el nuestro. Eliges el color y el premio; Fomenta se encarga de que se lea bien en cualquier celular.",
+      "sample": "Ejemplos",
+      "cards": {
+        "cafe": {
+          "name": "Café del Parque",
+          "reward": "8 sellos = un café chorreado"
+        },
+        "barber": {
+          "name": "Barbería Don Toño",
+          "reward": "6 cortes = el séptimo gratis"
+        },
+        "bakery": {
+          "name": "Panadería La Espiga",
+          "reward": "10 sellos = una bolsa de pan casero"
+        }
+      },
+      "cardProgress": "{filled} de {required}"
+    },
+    "clients": {
+      "title": "Sabes quién está cerca de su premio y quién dejó de venir.",
+      "lede": "Tu lista de clientes te dice a quién invitar de vuelta, sin hojas de cálculo.",
+      "sample": "Ejemplo",
+      "caption": "Clientes de Soda La Esquina",
+      "columns": {
+        "client": "Cliente",
+        "stamps": "Sellos",
+        "lastVisit": "Última visita",
+        "status": "Estado"
+      },
+      "rows": {
+        "a": {
+          "name": "María Fernanda R.",
+          "last": "hace 2 días",
+          "status": "A 2 sellos del premio"
+        },
+        "b": {
+          "name": "José Pablo M.",
+          "last": "hoy",
+          "status": "Viene cada semana"
+        },
+        "c": {
+          "name": "Daniela S.",
+          "last": "hace 34 días",
+          "status": "Dejó de venir"
+        },
+        "d": {
+          "name": "Luis Diego A.",
+          "last": "hace 6 días",
+          "status": "A 1 sello del premio"
+        }
+      }
+    },
+    "close": {
+      "title": "Reserva tu lugar en la serie fundadora.",
+      "body": "Empezamos en Costa Rica, con pocos comercios a la vez. Déjanos tu WhatsApp y te avisamos cuando haya lugar para tu negocio.",
+      "birdAlt": "Grabado de un colibrí junto a una flor de heliconia."
+    },
+    "footer": {
+      "made": "Hecho en Costa Rica",
+      "rights": "© {year} Fomenta"
+    }
+  },
+  "landing2": {
+    "meta": {
+      "title": "Fomenta · Clientes que vuelven",
+      "description": "La tarjeta de sellos de tu negocio, en el celular de tus clientes. Referidos y rentabilidad incluidos. Lista de espera en Costa Rica."
+    },
+    "nav": {
+      "label": "Principal",
+      "how": "Cómo funciona",
+      "card": "Tu tarjeta",
+      "features": "Funciones",
+      "faq": "Preguntas",
+      "join": "Reservar mi lugar",
+      "language": "Idioma"
+    },
+    "hero": {
+      "title": "Clientes que vuelven.",
+      "lede": "Fomenta es la tarjeta de sellos de tu negocio, en el celular de tus clientes. Escanean tu QR, tocas Sumar sello y cada visita los acerca a su premio.",
+      "cta": "Reservar mi lugar",
+      "note": "Abrimos por grupos, empezando en Costa Rica.",
+      "try": "Pruébalo: toca Sumar sello."
+    },
+    "demo": {
+      "sample": "Ejemplo",
+      "counter": "Mostrador",
+      "merchant": "Soda La Esquina",
+      "location": "Local San Pedro",
+      "search": "Código de cliente",
+      "customer": "María Fernanda R.",
+      "code": "Código 4821",
+      "progress": "{filled} de {required} sellos",
+      "stamp": "Sumar sello",
+      "redeem": "Canjear premio",
+      "added": "Sello sumado",
+      "redeemed": "Premio canjeado",
+      "undo": "Deshacer",
+      "today": "Hoy en este local",
+      "todayStamps": "{count, plural, one {# sello} other {# sellos}}",
+      "phone": "Celular de María Fernanda",
+      "reward": "10 sellos = un casado gratis",
+      "left": "{count, plural, =0 {¡Tu casado gratis está listo!} one {Te falta # sello para tu casado gratis} other {Te faltan # sellos para tu casado gratis}}",
+      "show": "Muestra este código en caja",
+      "fresh": "Tarjeta nueva"
+    },
+    "how": {
+      "title": "Así se usa en el mostrador",
+      "steps": {
+        "scan": {
+          "title": "Primero, tu cliente escanea tu QR.",
+          "call": "Escanea para abrir tu tarjeta",
+          "ask": "¿Cuál es tu número de celular?",
+          "phone": "8888 8888",
+          "answer": "Listo. Tu código es 4821.",
+          "answerNote": "Sin descargar ninguna app."
+        },
+        "stamp": {
+          "title": "Después, buscas su código y tocas Sumar sello.",
+          "answer": "+1 sello · 8 de 10",
+          "answerNote": "María Fernanda R. lo ve en su celular al instante."
+        },
+        "reward": {
+          "title": "Al décimo sello, su premio está listo.",
+          "card": "¡Tu casado gratis está listo!",
+          "counter": "Premio listo para canjear",
+          "counterNote": "Lo canjeas con un toque y la tarjeta vuelve a empezar."
+        }
+      }
+    },
+    "card": {
+      "title": "Tu tarjeta, con tu nombre.",
+      "inputLabel": "Escribe el nombre de tu negocio",
+      "placeholder": "Tu negocio",
+      "colour": "Color de tu marca",
+      "reward": "Premio",
+      "rewards": {
+        "coffee": "8 sellos = un café chorreado",
+        "casado": "10 sellos = un casado gratis",
+        "bread": "10 sellos = una bolsa de pan casero",
+        "cut": "6 cortes = el séptimo gratis"
+      },
+      "seen": "Así la ven tus clientes en su celular.",
+      "examples": "Otros ejemplos",
+      "colours": {
+        "jade": "Jade",
+        "coffee": "Café",
+        "blue": "Azul",
+        "red": "Rojo",
+        "mustard": "Mostaza",
+        "black": "Negro"
+      },
+      "left": "{count, plural, =0 {¡Tu premio está listo!} one {Te falta # sello para tu premio} other {Te faltan # sellos para tu premio}}"
+    },
+    "world": {
+      "title": "Para clientes de siempre.",
+      "lede": "Cafeterías, restaurantes, panaderías y barberías de la ciudad: negocios donde el mismo cliente vuelve cada semana.",
+      "restaurant": "Restaurantes",
+      "restaurantAlt": "Barra de un restaurante moderno con un plato servido y un código QR sobre el mostrador.",
+      "cafe": "Cafeterías",
+      "cafeAlt": "Barista sirviendo un latte junto a la máquina de espresso en una cafetería moderna.",
+      "bakery": "Panaderías",
+      "bakeryAlt": "Mostrador de una panadería moderna con croissants y pan de masa madre.",
+      "barber": "Barberías y salones",
+      "barberAlt": "Barbero cortando el pelo a un cliente en una barbería contemporánea."
+    },
+    "features": {
+      "title": "Lo que pasa después del sello",
+      "clients": {
+        "title": "Sabes quién está cerca del premio",
+        "body": "Tu lista de clientes te dice quién viene cada semana y quién dejó de venir, sin hojas de cálculo."
+      },
+      "referrals": {
+        "title": "Tus clientes traen a sus amigos",
+        "body": "Cada cliente tiene su invitación. Cuando un amigo compra por primera vez, los dos ganan."
+      },
+      "profit": {
+        "title": "Ves lo que tu programa te deja",
+        "body": "Ventas, costo de premios y margen, cada cifra marcada como observada o estimada."
+      },
+      "undo": {
+        "title": "Un error se deshace",
+        "body": "Si sumas un sello de más, lo deshaces desde el mismo mostrador. Queda registrado quién lo hizo."
+      },
+      "team": {
+        "title": "Tu equipo suma, tú decides",
+        "body": "Cada persona entra con su propio usuario. El equipo suma sellos en el mostrador; solo la administración cambia las reglas y ve las cifras."
+      },
+      "locations": {
+        "title": "Uno o varios locales",
+        "body": "Cada local suma sellos a la misma tarjeta, y ves las cifras de cada uno por separado."
+      },
+      "ui": {
+        "clientsHead": "Clientes",
+        "stamps": "Sellos",
+        "lastVisit": "Última visita",
+        "rowA": "María Fernanda R.",
+        "rowALast": "hace 2 días",
+        "rowAStatus": "A 2 del premio",
+        "rowB": "José Pablo M.",
+        "rowBLast": "hoy",
+        "rowBStatus": "Cada semana",
+        "rowC": "Daniela S.",
+        "rowCLast": "hace 34 días",
+        "rowCStatus": "Dejó de venir",
+        "invite": "José Pablo te invita a Café del Parque",
+        "inviteBody": "Tu primer café chorreado con 20 % de descuento.",
+        "inviteAction": "Aceptar invitación",
+        "profitHead": "Últimos 30 días",
+        "revenue": "Ventas registradas",
+        "margin": "Margen bruto estimado",
+        "rewardCost": "Costo de premios",
+        "referralCost": "Costo de referidos",
+        "contribution": "Contribución estimada",
+        "observed": "Observado",
+        "estimated": "Estimado",
+        "toast": "Sello sumado a María Fernanda R.",
+        "toastUndo": "Deshacer",
+        "locationLabel": "Local",
+        "locationAll": "Todos los locales",
+        "locationA": "San Pedro",
+        "locationB": "Heredia centro",
+        "locationC": "Escazú",
+        "teamHead": "Equipo",
+        "memberA": "Laura V.",
+        "memberB": "Carlos R.",
+        "memberC": "Ana M.",
+        "roleAdmin": "Administración",
+        "roleStaff": "Equipo",
+        "accessAll": "Reglas y cifras",
+        "accessCounter": "Mostrador"
+      }
+    },
+    "faq": {
+      "title": "Preguntas",
+      "items": {
+        "app": {
+          "q": "¿Mis clientes tienen que descargar una app?",
+          "a": "No. Escanean tu QR y su tarjeta se abre en el navegador del celular. La pueden guardar en la pantalla de inicio si quieren."
+        },
+        "counter": {
+          "q": "¿Qué necesito en el mostrador?",
+          "a": "Un celular o una tablet con internet para sumar sellos, y tu QR impreso cerca de la caja."
+        },
+        "team": {
+          "q": "¿Mi equipo puede sumar sellos?",
+          "a": "Sí. Cada persona entra con su propio usuario. El equipo suma sellos en el mostrador y solo la administración cambia las reglas y ve las cifras."
+        },
+        "reward": {
+          "q": "¿Puedo elegir el premio y cuántos sellos pide?",
+          "a": "Sí. Defines el premio, cuántos sellos pide y el color de tu tarjeta. Puedes cambiarlo después; cada cambio rige desde ese día."
+        },
+        "mistake": {
+          "q": "¿Qué pasa si sumo un sello por error?",
+          "a": "Lo deshaces desde el mismo mostrador. El cambio queda registrado con la hora y quién lo hizo."
+        },
+        "price": {
+          "q": "¿Cuánto cuesta?",
+          "a": "Todavía no publicamos precios. Los comercios de la lista de espera los conocen primero, antes de abrir su cuenta."
+        },
+        "when": {
+          "q": "¿Cuándo puedo empezar?",
+          "a": "Abrimos por grupos, empezando en Costa Rica. Te escribimos por WhatsApp cuando haya lugar para tu negocio."
+        }
+      }
+    },
+    "close": {
+      "title": "Reserva tu lugar.",
+      "body": "Empezamos en Costa Rica, con pocos comercios a la vez. Déjanos tu WhatsApp y te avisamos cuando haya lugar para el tuyo.",
+      "scanAlt": "Cliente escaneando un código QR en el mostrador de una cafetería.",
+      "done": "Tu lugar está reservado. Te escribimos al {phone} cuando abramos tu cuenta."
+    },
+    "footer": {
+      "what": "Tarjeta de sellos para comercios",
+      "classic": "Versión billete",
+      "made": "© {year} Fomenta · Hecho en Costa Rica"
+    }
+  },
+  "landing3": {
+    "meta": {
+      "title": "Fomenta · Cada visita, un sello",
+      "description": "La tarjeta de sellos de tu negocio, en el celular de tus clientes. Un QR en tu mostrador y cada visita suma. Lista de espera en Costa Rica."
+    },
+    "nav": {
+      "label": "Principal",
+      "skip": "Saltar al contenido",
+      "how": "Cómo funciona",
+      "cards": "Tarjetas",
+      "clients": "Clientes",
+      "faq": "Preguntas",
+      "join": "Reservar mi lugar",
+      "language": "Idioma"
+    },
+    "hero": {
+      "kicker": "Fomenta · Lista de espera",
+      "b1Title": "Cada visita, un sello.",
+      "b1Body": "La tarjeta de sellos de tu negocio, en el celular de tus clientes.",
+      "b2Title": "Sin tarjetitas de papel.",
+      "b2Body": "Nada que se pierda, se quede en la casa o se lave con la ropa.",
+      "b3Title": "Un QR en tu mostrador.",
+      "b3Body": "Tu cliente lo escanea y tú tocas Sumar sello. Sin descargar ninguna app.",
+      "b4Kicker": "Pruébalo",
+      "b4Title": "Escanea el QR del mostrador.",
+      "b4Body": "Así lo vive tu cliente.",
+      "cta": "Reservar mi lugar",
+      "secondary": "Cómo funciona",
+      "staticBody": "La tarjeta de sellos de tu negocio, en el celular de tus clientes. Sin tarjetitas de papel.",
+      "cue": "Baja"
+    },
+    "scan": {
+      "tap": "Toca el QR",
+      "qrLabel": "Código QR del mostrador. Tócalo para probar cómo se suma un sello.",
+      "hint": "Toca el QR de la foto para probarlo.",
+      "phone": "Celular de tu cliente",
+      "scanning": "Escaneando…",
+      "sample": "Ejemplo",
+      "merchant": "Café del Barrio",
+      "progress": "{filled} de {required} sellos",
+      "counter": "En caja tocan Sumar sello…",
+      "added": "Sello sumado",
+      "left": "{count, plural, =0 {¡Tu café gratis está listo!} one {Te falta # sello para tu café gratis} other {Te faltan # sellos para tu café gratis}}",
+      "again": "Otra vez"
+    },
+    "how": {
+      "label": "Cómo funciona",
+      "title": "Tres pasos en el mostrador.",
+      "s1Title": "Tu cliente escanea tu QR.",
+      "s1Body": "Su tarjeta se abre en el navegador del celular. Le pides su número una sola vez.",
+      "s2Title": "Tú tocas Sumar sello.",
+      "s2Body": "Buscas su código en el mostrador y el sello le llega al instante.",
+      "s3Title": "Al décimo sello, su premio está listo.",
+      "s3Body": "Lo canjeas con un toque y la tarjeta vuelve a empezar.",
+      "scanCall": "Escanea para abrir tu tarjeta",
+      "phoneAsk": "¿Cuál es tu número de celular?",
+      "phoneValue": "8888 8888",
+      "search": "Código de cliente",
+      "code": "4821",
+      "customer": "María Fernanda R.",
+      "stamp": "Sumar sello",
+      "stampDone": "+1 sello · 8 de 10",
+      "ready": "¡Tu café gratis está listo!",
+      "redeem": "Canjear premio"
+    },
+    "cards": {
+      "label": "Tu tarjeta",
+      "title": "Cada comercio, su propia tarjeta.",
+      "lede": "Tu nombre, tu color y tu premio. Tus clientes la reconocen apenas la abren.",
+      "progress": "{filled} de {required}",
+      "bakery": {
+        "kind": "Panaderías",
+        "name": "Panadería La Espiga",
+        "reward": "10 sellos = una bolsa de pan",
+        "alt": "Panadero acomodando croissants recién hechos en la vitrina de una panadería moderna."
+      },
+      "barber": {
+        "kind": "Barberías",
+        "name": "Barbería Central",
+        "reward": "6 cortes = el séptimo gratis",
+        "alt": "Barbero cortando el pelo a un cliente en una barbería de paredes negras."
+      },
+      "soda": {
+        "kind": "Sodas",
+        "name": "Soda La Esquina",
+        "reward": "10 sellos = un casado gratis",
+        "alt": "Un casado recién servido junto a un fresco natural sobre la barra de madera de una soda."
+      }
+    },
+    "clients": {
+      "label": "Tus clientes",
+      "title": "Sabes quién vuelve y quién no.",
+      "body": "Tu lista de clientes te dice quién viene cada semana, quién está cerca del premio y quién dejó de venir. Sin hojas de cálculo.",
+      "sample": "Ejemplo",
+      "head": "Clientes",
+      "stamps": "Sellos",
+      "lastVisit": "Última visita",
+      "rowA": "María Fernanda R.",
+      "rowALast": "hace 2 días",
+      "rowAStatus": "A 2 del premio",
+      "rowB": "José Pablo M.",
+      "rowBLast": "hoy",
+      "rowBStatus": "Cada semana",
+      "rowC": "Daniela S.",
+      "rowCLast": "hace 34 días",
+      "rowCStatus": "Dejó de venir"
+    },
+    "faq": {
+      "label": "Preguntas",
+      "title": "Lo que nos preguntan.",
+      "items": {
+        "app": {
+          "q": "¿Mis clientes tienen que descargar una app?",
+          "a": "No. Escanean tu QR y su tarjeta se abre en el navegador del celular. La pueden guardar en la pantalla de inicio si quieren."
+        },
+        "lost": {
+          "q": "¿Qué pasa si alguien pierde el celular?",
+          "a": "La tarjeta no vive en el teléfono sino en su número. Entra desde otro celular con el mismo número y sus sellos siguen ahí."
+        },
+        "counter": {
+          "q": "¿Qué necesito en el mostrador?",
+          "a": "Un celular o una tablet con internet para sumar sellos, y tu QR impreso cerca de la caja."
+        },
+        "fake": {
+          "q": "¿Pueden sumarse sellos falsos?",
+          "a": "No. Solo tu equipo suma sellos, cada persona con su propio usuario, y cada sello queda registrado con la hora y quién lo hizo."
+        },
+        "reward": {
+          "q": "¿Puedo elegir el premio y cuántos sellos pide?",
+          "a": "Sí. Defines el premio, cuántos sellos pide y el color de tu tarjeta. Puedes cambiarlo después; cada cambio rige desde ese día."
+        },
+        "price": {
+          "q": "¿Cuánto cuesta?",
+          "a": "Todavía no publicamos precios. Los comercios de la lista de espera los conocen primero, antes de abrir su cuenta."
+        }
+      }
+    },
+    "close": {
+      "label": "Reservar",
+      "title": "Reserva tu lugar.",
+      "body": "Empezamos en Costa Rica, con pocos comercios a la vez. Déjanos tu WhatsApp y te avisamos cuando haya lugar para el tuyo.",
+      "done": "Tu lugar está reservado. Te escribimos al {phone} cuando abramos tu cuenta."
+    },
+    "footer": {
+      "what": "Tarjeta de sellos para comercios",
+      "classic": "Versión billete",
+      "product": "Versión producto",
+      "made": "© {year} Fomenta · Hecho en Costa Rica"
+    }
+  }
+}

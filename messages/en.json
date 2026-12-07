@@ -1,0 +1,521 @@
+{
+  "landing": {
+    "meta": {
+      "title": "Fomenta · Your regulars, in your own currency",
+      "description": "Your business's stamp card, on your customers' phones. Join the founding-series waitlist in Costa Rica."
+    },
+    "nav": {
+      "label": "Main",
+      "how": "How it works",
+      "colour": "Your brand",
+      "clients": "Your customers",
+      "language": "Language",
+      "join": "Join the waitlist"
+    },
+    "note": {
+      "microtext": "FOMENTA · LOYALTY NETWORK · COSTA RICA · ",
+      "series": "Founding series",
+      "serial": "A 000001",
+      "title": "Your regulars, in your own currency.",
+      "lede": "Fomenta is your business's stamp card, on your customers' phones. They scan your QR, you add the stamp in seconds, and every visit brings their reward closer.",
+      "portraitAlt": "Engraving of a soda owner stamping a customer's card.",
+      "sample": "Example",
+      "merchant": "Soda La Esquina",
+      "reward": "10 stamps = a free casado",
+      "left": "{count, plural, =0 {Reward earned!} one {# stamp to go for your free casado} other {# stamps to go for your free casado}}",
+      "progress": "{filled} of {required} stamps",
+      "stamp": "Add a stamp",
+      "reset": "Start another card",
+      "redeemed": "Redeemed",
+      "redeemedNote": "Free casado",
+      "denomination": "stamps"
+    },
+    "form": {
+      "business": "Your business name",
+      "businessPlaceholder": "Soda La Esquina",
+      "whatsapp": "Your WhatsApp",
+      "whatsappPlaceholder": "8888 8888",
+      "calling": "+506",
+      "submit": "Reserve my place",
+      "sending": "Reserving…",
+      "fine": "We only message you to open your account. No spam.",
+      "errors": {
+        "business": "Enter your business name.",
+        "whatsapp": "Check the number: it has 8 digits, like 8888 8888.",
+        "network": "We couldn't save your place. Check your connection and try again."
+      },
+      "done": {
+        "title": "Your place is reserved.",
+        "body": "You're part of the founding series. We'll message {phone} when we open your account.",
+        "more": "Tell us a little more and we'll have your card ready sooner:",
+        "kind": "What kind of business is it?",
+        "kinds": {
+          "soda": "Soda or restaurant",
+          "cafe": "Café",
+          "bakery": "Bakery",
+          "beauty": "Barber or salon",
+          "shop": "Shop",
+          "other": "Other"
+        },
+        "province": "Province",
+        "provincePlaceholder": "Choose one",
+        "locations": "How many locations do you have?",
+        "locationsOptions": {
+          "one": "1",
+          "few": "2 or 3",
+          "many": "4 or more"
+        },
+        "send": "Send",
+        "skip": "Not now",
+        "thanks": "Thank you. That's all we need to get your card ready."
+      }
+    },
+    "how": {
+      "title": "At the counter, a stamp takes seconds.",
+      "lede": "Nothing for your customer to install, nothing for your team to learn.",
+      "sceneAlt": "Engraving of a customer scanning the QR code on a bakery counter.",
+      "steps": {
+        "scan": {
+          "title": "Your customer scans the QR",
+          "body": "You put it on the counter. Their card opens on their phone, no app to download."
+        },
+        "stamp": {
+          "title": "You tap Add a stamp",
+          "body": "Find their customer code, tap one button, done. If you make a mistake, undo it."
+        },
+        "reward": {
+          "title": "Their card says how close they are",
+          "body": "“3 stamps to go for a free coffee.” That line brings them back."
+        }
+      }
+    },
+    "colour": {
+      "title": "Your card carries your name and your colour.",
+      "lede": "Your customers see your business, not ours. You pick the colour and the reward; Fomenta makes sure it reads well on any phone.",
+      "sample": "Examples",
+      "cards": {
+        "cafe": {
+          "name": "Café del Parque",
+          "reward": "8 stamps = a pour-over coffee"
+        },
+        "barber": {
+          "name": "Barbería Don Toño",
+          "reward": "6 cuts = the seventh free"
+        },
+        "bakery": {
+          "name": "Panadería La Espiga",
+          "reward": "10 stamps = a bag of homemade bread"
+        }
+      },
+      "cardProgress": "{filled} of {required}"
+    },
+    "clients": {
+      "title": "You know who's close to a reward and who stopped coming.",
+      "lede": "Your customer list tells you who to invite back, no spreadsheets.",
+      "sample": "Example",
+      "caption": "Customers of Soda La Esquina",
+      "columns": {
+        "client": "Customer",
+        "stamps": "Stamps",
+        "lastVisit": "Last visit",
+        "status": "Status"
+      },
+      "rows": {
+        "a": {
+          "name": "María Fernanda R.",
+          "last": "2 days ago",
+          "status": "2 stamps from a reward"
+        },
+        "b": {
+          "name": "José Pablo M.",
+          "last": "today",
+          "status": "Comes every week"
+        },
+        "c": {
+          "name": "Daniela S.",
+          "last": "34 days ago",
+          "status": "Stopped coming"
+        },
+        "d": {
+          "name": "Luis Diego A.",
+          "last": "6 days ago",
+          "status": "1 stamp from a reward"
+        }
+      }
+    },
+    "close": {
+      "title": "Reserve your place in the founding series.",
+      "body": "We're starting in Costa Rica, a few businesses at a time. Leave your WhatsApp and we'll let you know when there's room for yours.",
+      "birdAlt": "Engraving of a hummingbird beside a heliconia flower."
+    },
+    "footer": {
+      "made": "Made in Costa Rica",
+      "rights": "© {year} Fomenta"
+    }
+  },
+  "landing2": {
+    "meta": {
+      "title": "Fomenta · They come back",
+      "description": "Your business's stamp card, on your customers' phones. Referrals and profitability included. Waitlist open in Costa Rica."
+    },
+    "nav": {
+      "label": "Main",
+      "how": "How it works",
+      "card": "Your card",
+      "features": "Features",
+      "faq": "Questions",
+      "join": "Reserve my place",
+      "language": "Language"
+    },
+    "hero": {
+      "title": "They come back.",
+      "lede": "Fomenta is your business's stamp card, on your customers' phones. They scan your QR, you tap Add a stamp, and every visit brings their reward closer.",
+      "cta": "Reserve my place",
+      "note": "We're opening in groups, starting in Costa Rica.",
+      "try": "Try it: tap Add a stamp."
+    },
+    "demo": {
+      "sample": "Example",
+      "counter": "Counter",
+      "merchant": "Soda La Esquina",
+      "location": "San Pedro location",
+      "search": "Customer code",
+      "customer": "María Fernanda R.",
+      "code": "Code 4821",
+      "progress": "{filled} of {required} stamps",
+      "stamp": "Add a stamp",
+      "redeem": "Redeem reward",
+      "added": "Stamp added",
+      "redeemed": "Reward redeemed",
+      "undo": "Undo",
+      "today": "Today at this location",
+      "todayStamps": "{count, plural, one {# stamp} other {# stamps}}",
+      "phone": "María Fernanda's phone",
+      "reward": "10 stamps = a free casado",
+      "left": "{count, plural, =0 {Your free casado is ready!} one {# stamp to go for your free casado} other {# stamps to go for your free casado}}",
+      "show": "Show this code at the till",
+      "fresh": "New card"
+    },
+    "how": {
+      "title": "How it works at the counter",
+      "steps": {
+        "scan": {
+          "title": "First, your customer scans your QR.",
+          "call": "Scan to open your card",
+          "ask": "What's your phone number?",
+          "phone": "8888 8888",
+          "answer": "Done. Your code is 4821.",
+          "answerNote": "No app to download."
+        },
+        "stamp": {
+          "title": "Then you find their code and tap Add a stamp.",
+          "answer": "+1 stamp · 8 of 10",
+          "answerNote": "María Fernanda R. sees it on her phone straight away."
+        },
+        "reward": {
+          "title": "On the tenth stamp, their reward is ready.",
+          "card": "Your free casado is ready!",
+          "counter": "Reward ready to redeem",
+          "counterNote": "One tap redeems it and the card starts again."
+        }
+      }
+    },
+    "card": {
+      "title": "Your card, with your name.",
+      "inputLabel": "Type your business name",
+      "placeholder": "Your business",
+      "colour": "Your brand colour",
+      "reward": "Reward",
+      "rewards": {
+        "coffee": "8 stamps = a pour-over coffee",
+        "casado": "10 stamps = a free casado",
+        "bread": "10 stamps = a bag of homemade bread",
+        "cut": "6 cuts = the seventh free"
+      },
+      "seen": "This is how your customers see it on their phones.",
+      "examples": "Other examples",
+      "colours": {
+        "jade": "Jade",
+        "coffee": "Coffee",
+        "blue": "Blue",
+        "red": "Red",
+        "mustard": "Mustard",
+        "black": "Black"
+      },
+      "left": "{count, plural, =0 {Your reward is ready!} one {# stamp to go for your reward} other {# stamps to go for your reward}}"
+    },
+    "world": {
+      "title": "For your regulars.",
+      "lede": "City cafés, restaurants, bakeries and barbershops: places where the same customer comes back every week.",
+      "restaurant": "Restaurants",
+      "restaurantAlt": "The counter of a modern restaurant with a plated dish and a QR code on the counter.",
+      "cafe": "Cafés",
+      "cafeAlt": "A barista pouring a latte beside the espresso machine in a modern café.",
+      "bakery": "Bakeries",
+      "bakeryAlt": "The counter of a modern bakery with croissants and sourdough bread.",
+      "barber": "Barbers and salons",
+      "barberAlt": "A barber cutting a customer's hair in a contemporary barbershop."
+    },
+    "features": {
+      "title": "What happens after the stamp",
+      "clients": {
+        "title": "You know who's close to a reward",
+        "body": "Your customer list tells you who comes every week and who stopped coming, no spreadsheets."
+      },
+      "referrals": {
+        "title": "Your customers bring their friends",
+        "body": "Every customer has their own invitation. When a friend buys for the first time, both win."
+      },
+      "profit": {
+        "title": "You see what your programme earns",
+        "body": "Sales, reward cost and margin, each figure marked as observed or estimated."
+      },
+      "undo": {
+        "title": "A mistake can be undone",
+        "body": "Added one stamp too many? Undo it from the same counter. Who did it stays on record."
+      },
+      "team": {
+        "title": "Your team stamps, you decide",
+        "body": "Everyone signs in with their own account. The team adds stamps at the counter; only admins change the rules and see the figures."
+      },
+      "locations": {
+        "title": "One location or several",
+        "body": "Every location adds stamps to the same card, and you see each one's figures separately."
+      },
+      "ui": {
+        "clientsHead": "Customers",
+        "stamps": "Stamps",
+        "lastVisit": "Last visit",
+        "rowA": "María Fernanda R.",
+        "rowALast": "2 days ago",
+        "rowAStatus": "2 from a reward",
+        "rowB": "José Pablo M.",
+        "rowBLast": "today",
+        "rowBStatus": "Every week",
+        "rowC": "Daniela S.",
+        "rowCLast": "34 days ago",
+        "rowCStatus": "Stopped coming",
+        "invite": "José Pablo invites you to Café del Parque",
+        "inviteBody": "Your first pour-over coffee at 20% off.",
+        "inviteAction": "Accept invitation",
+        "profitHead": "Last 30 days",
+        "revenue": "Recorded sales",
+        "margin": "Estimated gross margin",
+        "rewardCost": "Reward cost",
+        "referralCost": "Referral cost",
+        "contribution": "Estimated contribution",
+        "observed": "Observed",
+        "estimated": "Estimated",
+        "toast": "Stamp added for María Fernanda R.",
+        "toastUndo": "Undo",
+        "locationLabel": "Location",
+        "locationAll": "All locations",
+        "locationA": "San Pedro",
+        "locationB": "Heredia centre",
+        "locationC": "Escazú",
+        "teamHead": "Team",
+        "memberA": "Laura V.",
+        "memberB": "Carlos R.",
+        "memberC": "Ana M.",
+        "roleAdmin": "Admin",
+        "roleStaff": "Team",
+        "accessAll": "Rules and figures",
+        "accessCounter": "Counter"
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "app": {
+          "q": "Do my customers have to download an app?",
+          "a": "No. They scan your QR and their card opens in their phone's browser. They can add it to their home screen if they like."
+        },
+        "counter": {
+          "q": "What do I need at the counter?",
+          "a": "A phone or tablet with internet to add stamps, and your QR printed near the till."
+        },
+        "team": {
+          "q": "Can my team add stamps?",
+          "a": "Yes. Everyone signs in with their own account. The team adds stamps at the counter, and only admins change the rules and see the figures."
+        },
+        "reward": {
+          "q": "Can I choose the reward and how many stamps it takes?",
+          "a": "Yes. You set the reward, how many stamps it takes and your card's colour. You can change it later; each change applies from that day."
+        },
+        "mistake": {
+          "q": "What if I add a stamp by mistake?",
+          "a": "Undo it from the same counter. The change is recorded with the time and who made it."
+        },
+        "price": {
+          "q": "How much does it cost?",
+          "a": "We haven't published prices yet. Businesses on the waitlist hear them first, before their account opens."
+        },
+        "when": {
+          "q": "When can I start?",
+          "a": "We're opening in groups, starting in Costa Rica. We'll message you on WhatsApp when there's room for your business."
+        }
+      }
+    },
+    "close": {
+      "title": "Reserve your place.",
+      "body": "We're starting in Costa Rica, a few businesses at a time. Leave your WhatsApp and we'll let you know when there's room for yours.",
+      "scanAlt": "A customer scanning a QR code on a café counter.",
+      "done": "Your place is reserved. We'll message {phone} when we open your account."
+    },
+    "footer": {
+      "what": "Stamp cards for businesses",
+      "classic": "Banknote version",
+      "made": "© {year} Fomenta · Made in Costa Rica"
+    }
+  },
+  "landing3": {
+    "meta": {
+      "title": "Fomenta · One visit, one stamp",
+      "description": "Your business's stamp card, on your customers' phones. One QR on your counter and every visit counts. Waitlist in Costa Rica."
+    },
+    "nav": {
+      "label": "Main",
+      "skip": "Skip to content",
+      "how": "How it works",
+      "cards": "Cards",
+      "clients": "Customers",
+      "faq": "Questions",
+      "join": "Reserve my place",
+      "language": "Language"
+    },
+    "hero": {
+      "kicker": "Fomenta · Waitlist",
+      "b1Title": "One visit, one stamp.",
+      "b1Body": "Your business's stamp card, on your customers' phones.",
+      "b2Title": "No more paper cards.",
+      "b2Body": "Nothing to lose, leave at home or put through the wash.",
+      "b3Title": "One QR on your counter.",
+      "b3Body": "Your customer scans it and you tap Add stamp. No app to download.",
+      "b4Kicker": "Try it",
+      "b4Title": "Scan the QR on the counter.",
+      "b4Body": "This is what your customer sees.",
+      "cta": "Reserve my place",
+      "secondary": "How it works",
+      "staticBody": "Your business's stamp card, on your customers' phones. No more paper cards.",
+      "cue": "Scroll"
+    },
+    "scan": {
+      "tap": "Tap the QR",
+      "qrLabel": "The counter's QR code. Tap it to try how a stamp is added.",
+      "hint": "Tap the QR in the photo to try it.",
+      "phone": "Your customer's phone",
+      "scanning": "Scanning…",
+      "sample": "Sample",
+      "merchant": "Café del Barrio",
+      "progress": "{filled} of {required} stamps",
+      "counter": "The till taps Add stamp…",
+      "added": "Stamp added",
+      "left": "{count, plural, =0 {Your free coffee is ready!} one {# stamp to go for your free coffee} other {# stamps to go for your free coffee}}",
+      "again": "Again"
+    },
+    "how": {
+      "label": "How it works",
+      "title": "Three steps at the counter.",
+      "s1Title": "Your customer scans your QR.",
+      "s1Body": "Their card opens in the phone's browser. You ask for their number just once.",
+      "s2Title": "You tap Add stamp.",
+      "s2Body": "You look up their code at the counter and the stamp reaches them instantly.",
+      "s3Title": "At the tenth stamp, their reward is ready.",
+      "s3Body": "You redeem it with one tap and the card starts again.",
+      "scanCall": "Scan to open your card",
+      "phoneAsk": "What's your phone number?",
+      "phoneValue": "8888 8888",
+      "search": "Customer code",
+      "code": "4821",
+      "customer": "María Fernanda R.",
+      "stamp": "Add stamp",
+      "stampDone": "+1 stamp · 8 of 10",
+      "ready": "Your free coffee is ready!",
+      "redeem": "Redeem reward"
+    },
+    "cards": {
+      "label": "Your card",
+      "title": "Every business, its own card.",
+      "lede": "Your name, your colour and your reward. Customers recognise it the moment they open it.",
+      "progress": "{filled} of {required}",
+      "bakery": {
+        "kind": "Bakeries",
+        "name": "Panadería La Espiga",
+        "reward": "10 stamps = a bag of bread",
+        "alt": "A baker placing fresh croissants in the display case of a modern bakery."
+      },
+      "barber": {
+        "kind": "Barbershops",
+        "name": "Barbería Central",
+        "reward": "6 cuts = the seventh free",
+        "alt": "A barber cutting a customer's hair in a barbershop with black walls."
+      },
+      "soda": {
+        "kind": "Sodas",
+        "name": "Soda La Esquina",
+        "reward": "10 stamps = a free casado",
+        "alt": "A freshly served casado beside a fresh fruit drink on the wooden counter of a soda."
+      }
+    },
+    "clients": {
+      "label": "Your customers",
+      "title": "You know who comes back, and who doesn't.",
+      "body": "Your customer list tells you who comes every week, who is close to a reward and who stopped coming. No spreadsheets.",
+      "sample": "Sample",
+      "head": "Customers",
+      "stamps": "Stamps",
+      "lastVisit": "Last visit",
+      "rowA": "María Fernanda R.",
+      "rowALast": "2 days ago",
+      "rowAStatus": "2 from the reward",
+      "rowB": "José Pablo M.",
+      "rowBLast": "today",
+      "rowBStatus": "Every week",
+      "rowC": "Daniela S.",
+      "rowCLast": "34 days ago",
+      "rowCStatus": "Stopped coming"
+    },
+    "faq": {
+      "label": "Questions",
+      "title": "What people ask us.",
+      "items": {
+        "app": {
+          "q": "Do my customers have to download an app?",
+          "a": "No. They scan your QR and their card opens in the phone's browser. They can add it to their home screen if they like."
+        },
+        "lost": {
+          "q": "What if someone loses their phone?",
+          "a": "The card doesn't live on the phone, it lives on their number. They sign in from another phone with the same number and their stamps are still there."
+        },
+        "counter": {
+          "q": "What do I need at the counter?",
+          "a": "A phone or tablet with internet to add stamps, and your QR printed near the till."
+        },
+        "fake": {
+          "q": "Can someone add fake stamps?",
+          "a": "No. Only your team adds stamps, each person with their own login, and every stamp is recorded with the time and who added it."
+        },
+        "reward": {
+          "q": "Can I choose the reward and how many stamps it takes?",
+          "a": "Yes. You set the reward, how many stamps it takes and your card's colour. You can change it later; each change applies from that day on."
+        },
+        "price": {
+          "q": "How much does it cost?",
+          "a": "We haven't published prices yet. Businesses on the waitlist hear them first, before their account opens."
+        }
+      }
+    },
+    "close": {
+      "label": "Reserve",
+      "title": "Reserve your place.",
+      "body": "We're starting in Costa Rica, a few businesses at a time. Leave your WhatsApp and we'll let you know when there's room for yours.",
+      "done": "Your place is reserved. We'll message {phone} when we open your account."
+    },
+    "footer": {
+      "what": "Stamp cards for businesses",
+      "classic": "Banknote version",
+      "product": "Product version",
+      "made": "© {year} Fomenta · Made in Costa Rica"
+    }
+  }
+}
