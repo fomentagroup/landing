@@ -434,8 +434,7 @@ function Footer({ t }: { t: T }) {
           <span>{t('footer.what')}</span>
         </div>
         <nav className="l3-footer-links" aria-label="Fomenta">
-          <a href="/">{t('footer.classic')}</a>
-          <a href="/landing2">{t('footer.product')}</a>
+          <a href="/">{t('footer.home')}</a>
         </nav>
         <div className="l3-footer-end">
           <L3Lang />

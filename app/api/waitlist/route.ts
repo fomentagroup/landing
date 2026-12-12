@@ -2,9 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 
 /**
- * Waitlist sign-ups. There is no waitlist store in the platform yet, so an entry is validated
- * here and forwarded as JSON to WAITLIST_WEBHOOK_URL (a sheet, a CRM, a Slack workflow) when it is
- * set; without it the entry is only logged, which is enough for local development.
+ * Waitlist sign-ups. Each one is validated here and forwarded to the Fomenta platform API, which
+ * stores it as a Waitlist Request that Operators follow up in the Command Center (Solicitudes).
+ *
+ * FOMENTA_API_URL is the platform's public base URL (the API answers under /v1) and
+ * WAITLIST_INGEST_TOKEN the token the API expects. Both are server-only: the browser never sees
+ * them. Without them (local development) a sign-up is only logged.
  */
 
 const PHONE = /^[245678]\d{7}$/;
@@ -27,18 +30,33 @@ function digits(value: unknown) {
     .replace(/^506(?=\d{8}$)/, '');
 }
 
-async function forward(event: Record<string, unknown>) {
-  const url = process.env.WAITLIST_WEBHOOK_URL;
-  if (!url) {
-    console.info('[waitlist]', JSON.stringify(event));
-    return true;
+function platform() {
+  const base = process.env.FOMENTA_API_URL?.replace(/\/+$/, '');
+  const token = process.env.WAITLIST_INGEST_TOKEN;
+  return base && token ? { base, token } : null;
+}
+
+type Sent = { ok: boolean; data: Record<string, unknown> };
+
+async function send(method: 'POST' | 'PATCH', path: string, body: object): Promise<Sent> {
+  const api = platform();
+  if (!api) {
+    console.info('[waitlist] platform not configured', method, path, JSON.stringify(body));
+    return { ok: true, data: { id: randomUUID() } };
   }
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(event),
-  }).catch(() => null);
-  return Boolean(response?.ok);
+  const response = await fetch(`${api.base}/v1/waitlist${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${api.token}` },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10_000),
+  }).catch((error: unknown) => {
+    console.error('[waitlist] platform unreachable', error);
+    return null;
+  });
+  if (!response) return { ok: false, data: {} };
+  if (!response.ok) console.error('[waitlist] platform answered', response.status);
+  const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  return { ok: response.ok, data };
 }
 
 export async function POST(request: Request) {
@@ -50,16 +68,15 @@ export async function POST(request: Request) {
   if (business.length < 2 || !PHONE.test(whatsapp)) {
     return NextResponse.json({ code: 'invalid_waitlist_entry' }, { status: 422 });
   }
-  const id = randomUUID();
-  const ok = await forward({
-    type: 'waitlist.reserved',
-    id,
-    business,
-    whatsapp: `+506${whatsapp}`,
-    at: new Date().toISOString(),
+  const result = await send('POST', '', {
+    businessName: business,
+    whatsapp,
+    source: 'landing',
   });
-  if (!ok) return NextResponse.json({ code: 'waitlist_unavailable' }, { status: 502 });
-  return NextResponse.json({ id }, { status: 201 });
+  if (!result.ok || typeof result.data.id !== 'string') {
+    return NextResponse.json({ code: 'waitlist_unavailable' }, { status: 502 });
+  }
+  return NextResponse.json({ id: result.data.id }, { status: 201 });
 }
 
 export async function PATCH(request: Request) {
@@ -76,13 +93,11 @@ export async function PATCH(request: Request) {
   ) {
     return NextResponse.json({ code: 'invalid_waitlist_details' }, { status: 422 });
   }
-  await forward({
-    type: 'waitlist.detailed',
-    id,
-    kind,
-    province,
-    locations,
-    at: new Date().toISOString(),
+  const result = await send('PATCH', `/${id}/details`, {
+    kind: kind || null,
+    province: province || null,
+    locations: locations || null,
   });
+  if (!result.ok) return NextResponse.json({ code: 'waitlist_unavailable' }, { status: 502 });
   return NextResponse.json({ id });
 }

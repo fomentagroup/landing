@@ -364,7 +364,7 @@
     },
     "footer": {
       "what": "Stamp cards for businesses",
-      "classic": "Banknote version",
+      "home": "Home",
       "made": "© {year} Fomenta · Made in Costa Rica"
     }
   },
@@ -513,8 +513,7 @@
     },
     "footer": {
       "what": "Stamp cards for businesses",
-      "classic": "Banknote version",
-      "product": "Product version",
+      "home": "Home",
       "made": "© {year} Fomenta · Made in Costa Rica"
     }
   }

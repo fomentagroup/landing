@@ -622,7 +622,7 @@ function Footer({ t }: { t: T }) {
           {t('nav.faq')}
         </a>
         <a href="/" className="l2-link">
-          {t('footer.classic')}
+          {t('footer.home')}
         </a>
       </nav>
       <span>{t('footer.made', { year: new Date().getFullYear() })}</span>

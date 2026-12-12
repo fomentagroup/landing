@@ -11,9 +11,15 @@ pnpm build
 
 ## Vercel
 
-Import the repository; the defaults (Next.js, pnpm) are correct. Set one environment variable:
+Import the repository; the defaults (Next.js, pnpm) are correct. Waitlist sign-ups go to the Fomenta
+platform API and show up in the Command Center under **Solicitudes**. Set two environment variables
+(server-only, never prefixed `NEXT_PUBLIC_`):
 
-- `WAITLIST_WEBHOOK_URL`: where waitlist sign-ups are POSTed as JSON (a sheet, a CRM, a Slack
-  workflow). Without it, sign-ups are only written to the function logs.
+- `FOMENTA_API_URL`: the platform's public base URL, without `/v1` (any of its web hostnames; each
+  serves the API under `/v1`).
+- `WAITLIST_INGEST_TOKEN`: the `WAITLIST_INGEST_TOKEN` key of the cell's `<name>/app` secret in AWS
+  Secrets Manager (Terraform generates it).
+
+Without them, sign-ups are only written to the function logs.
 
 Routes: `/` (main, landing 3), `/landing1` (previous main), `/landing2`, `/landing3` (redirects to `/`), `/api/waitlist`.

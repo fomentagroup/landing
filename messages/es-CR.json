@@ -364,7 +364,7 @@
     },
     "footer": {
       "what": "Tarjeta de sellos para comercios",
-      "classic": "Versión billete",
+      "home": "Inicio",
       "made": "© {year} Fomenta · Hecho en Costa Rica"
     }
   },
@@ -513,8 +513,7 @@
     },
     "footer": {
       "what": "Tarjeta de sellos para comercios",
-      "classic": "Versión billete",
-      "product": "Versión producto",
+      "home": "Inicio",
       "made": "© {year} Fomenta · Hecho en Costa Rica"
     }
   }
