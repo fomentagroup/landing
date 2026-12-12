@@ -31,8 +31,8 @@ function digits(value: unknown) {
 }
 
 function platform() {
-  const base = process.env.FOMENTA_API_URL?.replace(/\/+$/, '');
-  const token = process.env.WAITLIST_INGEST_TOKEN;
+  const base = process.env.FOMENTA_API_URL?.trim().replace(/\/+$/, '');
+  const token = process.env.WAITLIST_INGEST_TOKEN?.trim();
   return base && token ? { base, token } : null;
 }
 
@@ -41,12 +41,26 @@ type Sent = { ok: boolean; data: Record<string, unknown> };
 async function send(method: 'POST' | 'PATCH', path: string, body: object): Promise<Sent> {
   const api = platform();
   if (!api) {
-    console.info('[waitlist] platform not configured', method, path, JSON.stringify(body));
-    return { ok: true, data: { id: randomUUID() } };
+    // Names only, never values: says which variable this deployment is missing.
+    const missing = ['FOMENTA_API_URL', 'WAITLIST_INGEST_TOKEN'].filter(
+      (name) => !process.env[name]?.trim(),
+    );
+    console.error('[waitlist] platform not configured', {
+      missing,
+      vercelEnv: process.env.VERCEL_ENV ?? null,
+      deployment: process.env.VERCEL_URL ?? null,
+    });
+    // Only `next dev` pretends it worked; anywhere else the visitor sees the error instead of
+    // believing a sign-up was saved when it was not.
+    if (process.env.NODE_ENV === 'development') return { ok: true, data: { id: randomUUID() } };
+    return { ok: false, data: {} };
   }
   const response = await fetch(`${api.base}/v1/waitlist${path}`, {
     method,
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${api.token}` },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${api.token}`,
+    },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10_000),
   }).catch((error: unknown) => {
