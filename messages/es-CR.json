@@ -42,6 +42,8 @@
       "errors": {
         "business": "Escribe el nombre de tu negocio.",
         "whatsapp": "Revisa el número: son 8 dígitos, como 8888 8888.",
+        "kind": "Elige qué tipo de negocio es.",
+        "province": "Elige la provincia donde está tu negocio.",
         "network": "No pudimos guardar tu lugar. Revisa tu conexión e inténtalo de nuevo."
       },
       "done": {
@@ -515,6 +517,169 @@
       "what": "Tarjeta de sellos para comercios",
       "home": "Inicio",
       "made": "© {year} Fomenta · Hecho en Costa Rica"
+    }
+  },
+  "promoters": {
+    "meta": {
+      "title": "Fomenta Promotores · Que tu carro te genere",
+      "description": "Pega en tu carro el QR de un comercio y gana por los clientes que le llevas. Lista de espera en Costa Rica."
+    },
+    "nav": {
+      "skip": "Saltar al contenido",
+      "label": "Principal",
+      "how": "Cómo funciona",
+      "earn": "Cómo ganas",
+      "panel": "Tu panel",
+      "faq": "Preguntas",
+      "join": "Quiero ser promotor"
+    },
+    "hero": {
+      "kicker": "Fomenta Promotores · Lista de espera",
+      "title": "Tu carro ya anda en la calle. Que te genere.",
+      "body": "Pega el QR de un comercio y gana por los clientes que le llevas.",
+      "cta": "Quiero ser promotor",
+      "alt": "Una conductora apoya la mano en su carro gris, parqueado frente a un café, y mira el sticker de la puerta trasera."
+    },
+    "brands": {
+      "label": "Elige la marca del sticker",
+      "cafe": "Café del Barrio",
+      "bakery": "Panadería La Espiga",
+      "barber": "Barbería Central",
+      "soda": "Soda La Esquina"
+    },
+    "decal": {
+      "call": "Escanea y abre tu tarjeta",
+      "qrLabel": "Código QR del sticker de {merchant}. Tócalo para probar cómo empieza una ganancia.",
+      "tap": "Toca el QR"
+    },
+    "scan": {
+      "group": "Demostración del escaneo",
+      "hint": "Toca el QR del carro y mira qué pasa.",
+      "sample": "Ejemplo",
+      "theirs": "Celular de quien escanea",
+      "yours": "Tu celular",
+      "scanning": "Escaneando…",
+      "open": "Abre tu tarjeta",
+      "valid": "Escaneo válido",
+      "later": "Días después",
+      "client": "Cliente nuevo: hizo su primera compra",
+      "earned": "Sumado a tus ganancias",
+      "again": "Otra vez"
+    },
+    "close": {
+      "title": "Reserva tu lugar.",
+      "body": "Empezamos en Costa Rica, con pocos carros a la vez. Déjanos tu WhatsApp y te avisamos cuando puedas sumarte.",
+      "doneTitle": "Tu lugar está reservado.",
+      "doneBody": "Te escribimos al {phone} cuando puedas sumarte."
+    },
+    "form": {
+      "name": "Tu nombre",
+      "namePlaceholder": "María Rojas",
+      "whatsapp": "Tu WhatsApp",
+      "whatsappPlaceholder": "8888 8888",
+      "submit": "Quiero ser promotor",
+      "sending": "Reservando…",
+      "fine": "Te escribimos solo sobre el programa de promotores. Sin spam.",
+      "errors": {
+        "name": "Escribe tu nombre.",
+        "whatsapp": "Revisa el número: son 8 dígitos, como 8888 8888.",
+        "network": "No pudimos guardar tu lugar. Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "footer": {
+      "what": "Promotores de Fomenta",
+      "merchants": "Para comercios",
+      "made": "© {year} Fomenta · Hecho en Costa Rica"
+    },
+    "how": {
+      "label": "Cómo funciona",
+      "title": "Tres pasos y a la calle.",
+      "s1Title": "Registras tu carro.",
+      "s1Body": "Con tu número de celular y los datos del carro. Lo revisamos antes de aprobarlo.",
+      "s2Title": "Eliges un comercio.",
+      "s2Body": "Ves cuánto paga cada uno antes de sumarte.",
+      "s3Title": "Pegas su QR.",
+      "s3Body": "Es único: cada escaneo queda a tu nombre.",
+      "car": "Tu carro",
+      "review": "En revisión",
+      "joinOne": "Sumarme",
+      "joined": "Te sumaste"
+    },
+    "earn": {
+      "title": "Dos formas de ganar.",
+      "scanTitle": "Por cada escaneo válido.",
+      "scanBody": "Alguien escanea tu QR con su celular.",
+      "clientTitle": "Por cada cliente nuevo.",
+      "clientBody": "Esa persona se registra y hace su primera compra en el comercio.",
+      "close": "Cada comercio define cuánto paga y con qué presupuesto. Lo ves antes de pegar nada."
+    },
+    "gallery": {
+      "title": "Tu carro, con la marca que tú elijas.",
+      "lede": "Panaderías, barberías, sodas. Te sumas a las que te gustan.",
+      "bakery": "Un carro crema frente a una panadería, con el sticker de Panadería La Espiga en la puerta.",
+      "barber": "Un sedán azul frente a una barbería, con el sticker de Barbería Central en la puerta.",
+      "soda": "Un pickup rojo frente a una soda, con el sticker de Soda La Esquina en la puerta."
+    },
+    "panel": {
+      "label": "Tu panel",
+      "title": "Sabes qué hizo cada escaneo.",
+      "body": "Escaneos, clientes nuevos y ganancias de cada comercio, en tu celular.",
+      "head": "Tus comercios",
+      "scans": "Escaneos válidos",
+      "clients": "Clientes nuevos",
+      "earnings": "Ganancias",
+      "pending": "Por confirmar",
+      "confirmed": "Confirmadas",
+      "paid": "Pagadas"
+    },
+    "fair": {
+      "title": "Juego limpio para todos.",
+      "yes": "Qué cuenta",
+      "yes1": "Una persona que escanea tu QR con su propio celular.",
+      "yes2": "Un cliente nuevo que hace su primera compra.",
+      "no": "Qué no cuenta",
+      "no1": "Tus propios escaneos.",
+      "no2": "El mismo celular escaneando una y otra vez.",
+      "privacy": "Quien escanea es anónimo hasta que decide registrarse. No seguimos su ubicación."
+    },
+    "faq": {
+      "label": "Preguntas",
+      "title": "Lo que preguntan los conductores.",
+      "items": {
+        "amount": {
+          "q": "¿Cuánto voy a ganar?",
+          "a": "Todavía no publicamos montos. Dependerá de lo que pague cada comercio y de cuánta gente escanee tu QR. No te vamos a prometer una cifra."
+        },
+        "payer": {
+          "q": "¿Quién me paga?",
+          "a": "Lo estamos definiendo. Vas a conocer quién paga, cuándo y cómo antes de pegar cualquier sticker."
+        },
+        "paint": {
+          "q": "¿El sticker daña la pintura?",
+          "a": "Todavía estamos eligiendo el material. Te diremos cuál es y cómo se quita antes de que lo pegues."
+        },
+        "several": {
+          "q": "¿Puedo llevar varias marcas?",
+          "a": "Sí, puedes sumarte a varios comercios. Cada uno tiene su propio QR."
+        },
+        "work": {
+          "q": "¿Sirve si manejo taxi, plataforma o reparto?",
+          "a": "Estamos revisando las reglas para cada caso. Anótate y cuéntanos cómo usas tu carro."
+        },
+        "moto": {
+          "q": "¿Y si tengo moto?",
+          "a": "Empezamos solo con carros. Anótate igual y te avisamos si abrimos para motos."
+        },
+        "leave": {
+          "q": "¿Puedo salirme?",
+          "a": "Sí. Dejas el programa del comercio y quitas el sticker."
+        }
+      }
+    },
+    "merchants": {
+      "q": "¿Tienes un negocio?",
+      "a": "Pon tu marca en la calle.",
+      "link": "Ver Fomenta para comercios"
     }
   }
 }

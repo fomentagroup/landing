@@ -1931,6 +1931,56 @@ html:has(.l3) {
 .l3-input:has(input[aria-invalid='true']) {
   box-shadow: inset 0 0 0 2px #b42318;
 }
+.l3-input:has(select[aria-invalid='true']) {
+  box-shadow: inset 0 0 0 2px #b42318;
+}
+.l3-pair {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .l3-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.l3-select {
+  position: relative;
+  padding: 0;
+}
+.l3-select select {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 40px 0 16px;
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.l3-select select:focus {
+  outline: none;
+}
+.l3-select select[data-empty='true'] {
+  color: #8b8178;
+}
+.l3-select select option {
+  color: var(--ink);
+}
+/* The chevron: drawn here because `appearance: none` removes the browser's own. */
+.l3-select::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 .l3-form-error {
   color: #b42318;
   font-size: 0.9375rem;

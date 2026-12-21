@@ -1,0 +1,12 @@
+{
+  "id": "car-barber",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "cd8f2ccae17ae783fc1c6693894e2b6f",
+  "ratio": "4:5",
+  "reference": "car-bakery",
+  "prompt": "Realistic documentary-style photograph on a neighbourhood street in San José, Costa Rica. The camera stands on the sidewalk at door height, aimed at a right angle to the side of a parked car: a flat side view, the car body parallel to the image plane, horizontal lines perfectly horizontal. Real textures and natural imperfections, not a 3D render, not a car advertisement, rich true colours, full-frame cinema camera, 50mm lens, shallow depth of field. The car is ordinary, clean and well kept, about ten years old, with correct real-world proportions. The door is bare paint: no sticker, no paper, no badge, no emblem, no scratches. No number plate in view. No text, no letters, no numbers, no logos, no signs, no QR code, no watermark anywhere.\n\nSubject: Use the reference image only for the camera: keep exactly its position, its flat side view and where the closed rear door, window line and sill fall in the frame. Everything else is a different place and a different car. The car is a dark blue four-door sedan, all doors closed, in the warm light of the late afternoon, nobody near it. Across the street, softly out of focus: a modern barbershop with a plain matte black front without any sign, amber light inside and one red, white and blue barber pole on its wall.",
+  "generatedAt": "2026-12-19T03:33:02.478Z",
+  "creditsConsumed": 18,
+  "processing": "cropped, resized to 1080px wide, WebP, colour kept"
+}

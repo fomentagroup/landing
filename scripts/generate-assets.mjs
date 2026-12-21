@@ -19,6 +19,10 @@
  * Assets with `kind: 'photo'` (the /landing2 set) skip the mask: they are resized to 1600px wide
  * and saved as WebP with their colour kept.
  *
+ * Assets with `dir` (the /promotores set) go to public/<dir>/ and bring their own `style`. `ref` names
+ * another asset whose picture is sent along, so both show the same car and person. The doors are
+ * bare in the photographs: the page draws the live decal over them.
+ *
  * The key is read from the environment only and never written anywhere.
  */
 import { mkdir, readFile, writeFile, access, rm } from 'node:fs/promises';
@@ -49,6 +53,32 @@ const PHOTO_STYLE = [
   'Polished and current, not rustic, not artisanal, not a small-town shop.',
   'No text, no letters, no signs with words, no logos, no brand names, no screens showing content, no watermark.',
 ].join(' ');
+
+/** The /promotores photographs: one ordinary car at the curb, a clean door for the live decal. */
+const STREET_STYLE = [
+  'Realistic documentary-style photograph on a neighbourhood street in San José, Costa Rica.',
+  'The camera stands on the sidewalk at door height, aimed at a right angle to the side of a parked car:',
+  'a flat side view, the car body parallel to the image plane, horizontal lines perfectly horizontal.',
+  'Real textures and natural imperfections, not a 3D render, not a car advertisement, rich true colours,',
+  'full-frame cinema camera, 50mm lens, shallow depth of field.',
+  'The car is ordinary, clean and well kept, about ten years old, with correct real-world proportions.',
+  'The door is bare paint: no sticker, no paper, no badge, no emblem, no scratches. No number plate in view.',
+  'No text, no letters, no numbers, no logos, no signs, no QR code, no watermark anywhere.',
+].join(' ');
+
+/** The tight frame the 4:5 photographs share, so the decal lands on the same spot on each. */
+const DOOR_FRAME =
+  'Very tight vertical framing on the rear passenger door, which is wider than half the frame. The top ' +
+  'quarter of the frame shows the roof line and what is across the street; the rear side window sits in ' +
+  'the next fifth; the smooth, empty painted door panel below the window fills the whole lower half of ' +
+  'the frame, down to the sill and a thin strip of curb at the bottom edge. The door handle is high, just ' +
+  'under the window. Only a small part of the rear wheel is visible at the lower left edge. ';
+
+/** For the photographs that take their frame from another one (`ref`). */
+const SAME_FRAME =
+  'Use the reference image only for the camera: keep exactly its position, its flat side view and where ' +
+  'the closed rear door, window line and sill fall in the frame. Everything else is a different place and ' +
+  'a different car. ';
 
 /** The plates the pages use. `ratio` follows the slot each one fills. */
 const ASSETS = [
@@ -142,12 +172,82 @@ const ASSETS = [
       'code stand on the counter of a modern café; the phone screen is turned away from the camera; ' +
       'city street visible through the window, shallow depth of field.',
   },
+  {
+    id: 'car-bakery',
+    kind: 'photo',
+    dir: 'promotores',
+    style: STREET_STYLE,
+    ratio: '4:5',
+    width: 1080,
+    crop: { left: 0.0, top: 0.079, width: 0.756 },
+    subject:
+      DOOR_FRAME +
+      'A cream-coloured compact hatchback, soft early morning light, nobody near it. Across the ' +
+      'street, softly out of focus: a neighbourhood bakery with warm mustard-yellow glazed tiles and ' +
+      'loaves of bread in a lit window.',
+  },
+  {
+    id: 'hero-still',
+    kind: 'photo',
+    dir: 'promotores',
+    style: STREET_STYLE,
+    ref: 'car-bakery',
+    ratio: '4:5',
+    width: 1080,
+    crop: { left: 0.165, top: 0.032, width: 0.835 },
+    subject:
+      SAME_FRAME +
+      'The car is a graphite-grey compact hatchback with fine raindrops on it, mid-morning after light rain, the asphalt damp. At the right edge of the frame, in front of the front door, between the camera and the car, stands the driver, a Costa Rican woman in her thirties with dark curly hair, in a plain cream sweater and dark blue trousers, seen from the side and partly cropped by the frame edge, one hand resting on the roof, looking left and down at the rear door with quiet satisfaction. She covers only the front door, never the rear door. Across the street, softly out of focus: a modern café front with deep jade-green glazed tiles, black steel-framed windows and warm light inside.',
+  },
+  {
+    id: 'car-barber',
+    kind: 'photo',
+    dir: 'promotores',
+    style: STREET_STYLE,
+    ref: 'car-bakery',
+    ratio: '4:5',
+    width: 1080,
+    crop: { left: 0.0, top: 0.117, width: 0.661 },
+    subject:
+      SAME_FRAME +
+      'The car is a dark blue four-door sedan, all doors closed, in the warm light of the late afternoon, nobody near it. Across the street, softly out of focus: a modern barbershop with a plain matte black front without any sign, amber light inside and one red, white and blue barber pole on its wall.',
+  },
+  {
+    id: 'car-soda',
+    kind: 'photo',
+    dir: 'promotores',
+    style: STREET_STYLE,
+    ratio: '4:5',
+    width: 1080,
+    crop: { left: 0.186, top: 0.095, width: 0.677 },
+    subject:
+      DOOR_FRAME +
+      'A red double-cab pickup truck at midday, nobody near it. Across the street, softly out of ' +
+      'focus: a small Costa Rican soda (neighbourhood diner) with cream walls, coffee-brown wood, a ' +
+      'red and white striped awning and hanging ferns.',
+  },
+  {
+    id: 'hero-ending',
+    kind: 'photo',
+    dir: 'promotores',
+    style: STREET_STYLE,
+    ratio: '16:9',
+    width: 1920,
+    ref: 'hero-still',
+    subject:
+      'Use the reference image for the same car, the same driver and clothes, the same café, street ' +
+      'and light, seen from further back in a wide frame. The whole side of the car is in view in the ' +
+      'right two thirds of the frame, its rear door near the centre of the frame, bare. The driver ' +
+      'stands beside the front door, one hand on the roof, looking at the rear door and not covering ' +
+      'it. Across the street, out of focus, the jade-tiled café; tropical trees, damp asphalt with ' +
+      'soft reflections. The left third of the frame is calm and uncluttered.',
+  },
 ];
 
 const MODELS = {
-  'nano-banana-pro': (prompt, ratio) => ({
+  'nano-banana-pro': (prompt, ratio, images = []) => ({
     prompt,
-    image_input: [],
+    image_input: images,
     aspect_ratio: ratio,
     resolution: '2K',
     output_format: 'png',
@@ -196,7 +296,15 @@ await mkdir(CACHE, { recursive: true });
 await mkdir(OUT, { recursive: true });
 
 const queue = ASSETS.filter((asset) => !only || only.includes(asset.id));
-const results = await Promise.allSettled(queue.map((asset) => build(asset)));
+// An asset with a `ref` waits for the picture it refers to.
+const running = new Map();
+for (const asset of queue) {
+  running.set(
+    asset.id,
+    Promise.resolve(running.get(asset.ref)).then(() => build(asset)),
+  );
+}
+const results = await Promise.allSettled(running.values());
 
 let failed = 0;
 results.forEach((result, index) => {
@@ -213,16 +321,19 @@ process.exit(failed ? 1 : 0);
 
 async function build(asset) {
   const original = path.join(CACHE, `${asset.id}.png`);
-  const target = path.join(OUT, `${asset.id}.webp`);
+  const out = asset.dir ? path.join(ROOT, 'public', asset.dir) : OUT;
+  const target = path.join(out, `${asset.id}.webp`);
   const photo = asset.kind === 'photo';
-  const prompt = `${photo ? PHOTO_STYLE : STYLE}\n\nSubject: ${asset.subject}`;
+  const prompt = `${asset.style ?? (photo ? PHOTO_STYLE : STYLE)}\n\nSubject: ${asset.subject}`;
+  const width = asset.width ?? 1600;
+  await mkdir(out, { recursive: true });
 
   if (!force && !reprocess && (await exists(target))) return `${rel(target)} (kept)`;
 
   let provenance;
   if (reprocess || (!force && (await exists(original)))) {
     provenance = JSON.parse(
-      await readFile(path.join(OUT, `${asset.id}.json`), 'utf8').catch(() => '{}'),
+      await readFile(path.join(out, `${asset.id}.json`), 'utf8').catch(() => '{}'),
     );
     if (!(await exists(original))) throw new Error('no cached original; run without --reprocess');
   } else {
@@ -232,7 +343,8 @@ async function build(asset) {
       !force && (await exists(pending)) ? (await readFile(pending, 'utf8')).trim() : null;
     if (taskId) log(asset.id, `resuming task ${taskId}`);
     else {
-      taskId = await createTask(MODELS[model](prompt, asset.ratio));
+      const images = asset.ref ? [await resultUrl(asset.ref, out)] : undefined;
+      taskId = await createTask(MODELS[model](prompt, asset.ratio, images));
       await writeFile(pending, taskId);
       log(asset.id, `task ${taskId}`);
     }
@@ -251,21 +363,22 @@ async function build(asset) {
       model,
       taskId,
       ratio: asset.ratio,
+      ...(asset.ref ? { reference: asset.ref } : {}),
       prompt,
       generatedAt: new Date().toISOString(),
       creditsConsumed: record.creditsConsumed ?? null,
     };
   }
 
-  if (photo) await toPhoto(original, target);
+  if (photo) await toPhoto(original, target, width, asset.crop);
   else await toInkMask(original, target);
   await writeFile(
-    path.join(OUT, `${asset.id}.json`),
+    path.join(out, `${asset.id}.json`),
     JSON.stringify(
       {
         ...provenance,
         processing: photo
-          ? 'resized to 1600px wide, WebP, colour kept'
+          ? `${asset.crop ? 'cropped, ' : ''}resized to ${width}px wide, WebP, colour kept`
           : 'luminance → alpha ink mask, radial edge fade, WebP',
       },
       null,
@@ -273,6 +386,13 @@ async function build(asset) {
     ),
   );
   return rel(target);
+}
+
+/** The hosted picture of an asset made earlier; kie keeps results for 14 days. */
+async function resultUrl(id, dir) {
+  const { taskId } = JSON.parse(await readFile(path.join(dir, `${id}.json`), 'utf8'));
+  const { data } = await kie(`/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`);
+  return JSON.parse(data.resultJson).resultUrls[0];
 }
 
 async function createTask(input) {
@@ -358,9 +478,20 @@ async function toInkMask(input, output) {
 }
 
 /** A photograph keeps its colour; it is only sized for the page and compressed. */
-async function toPhoto(input, output) {
-  await sharp(input)
-    .resize({ width: 1600, withoutEnlargement: true })
+async function toPhoto(input, output, width, crop) {
+  const image = sharp(input);
+  if (crop) {
+    // Fractions of the original; the crop keeps its shape.
+    const size = await image.metadata();
+    image.extract({
+      left: Math.round(size.width * crop.left),
+      top: Math.round(size.height * crop.top),
+      width: Math.round(size.width * crop.width),
+      height: Math.round(size.height * crop.width),
+    });
+  }
+  await image
+    .resize({ width, withoutEnlargement: true })
     .webp({ quality: 78, effort: 6 })
     .toFile(output);
 }

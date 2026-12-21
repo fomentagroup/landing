@@ -14,7 +14,11 @@ interface Waitlist {
   phase: Phase;
   id: string | null;
   phone: string;
-  reserve: (business: string, whatsapp: string) => Promise<'ok' | 'error'>;
+  reserve: (
+    business: string,
+    whatsapp: string,
+    details?: { kind: string; province: string },
+  ) => Promise<'ok' | 'error'>;
   complete: (details: Record<string, string> | null) => Promise<void>;
 }
 
@@ -25,12 +29,16 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const [id, setId] = useState<string | null>(null);
   const [phone, setPhone] = useState('');
 
-  async function reserve(business: string, whatsapp: string) {
+  async function reserve(
+    business: string,
+    whatsapp: string,
+    details?: { kind: string; province: string },
+  ) {
     try {
       const response = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ business, whatsapp }),
+        body: JSON.stringify({ business, whatsapp, ...details }),
       });
       if (!response.ok) return 'error';
       const body = (await response.json()) as { id: string };
@@ -79,7 +87,7 @@ function formatPhone(value: string) {
   return `+506 ${d.slice(0, 4)} ${d.slice(4)}`;
 }
 
-const PROVINCES = [
+export const PROVINCES = [
   'San José',
   'Alajuela',
   'Cartago',
@@ -88,7 +96,7 @@ const PROVINCES = [
   'Puntarenas',
   'Limón',
 ];
-const KINDS = ['soda', 'cafe', 'bakery', 'beauty', 'shop', 'other'] as const;
+export const KINDS = ['soda', 'cafe', 'bakery', 'beauty', 'shop', 'other'] as const;
 const LOCATIONS = ['one', 'few', 'many'] as const;
 
 export function WaitlistForm({
