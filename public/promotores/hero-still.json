@@ -1,0 +1,12 @@
+{
+  "id": "hero-still",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "a0fbc4509d337228e6b84de45279e53d",
+  "ratio": "4:5",
+  "reference": "car-bakery",
+  "prompt": "Realistic documentary-style photograph on a neighbourhood street in San José, Costa Rica. The camera stands on the sidewalk at door height, aimed at a right angle to the side of a parked car: a flat side view, the car body parallel to the image plane, horizontal lines perfectly horizontal. Real textures and natural imperfections, not a 3D render, not a car advertisement, rich true colours, full-frame cinema camera, 50mm lens, shallow depth of field. The car is ordinary, clean and well kept, about ten years old, with correct real-world proportions. The door is bare paint: no sticker, no paper, no badge, no emblem, no scratches. No number plate in view. No text, no letters, no numbers, no logos, no signs, no QR code, no watermark anywhere.\n\nSubject: Use the reference image only for the camera: keep exactly its position, its flat side view and where the closed rear door, window line and sill fall in the frame. Everything else is a different place and a different car. The car is a graphite-grey compact hatchback with fine raindrops on it, mid-morning after light rain, the asphalt damp. At the right edge of the frame, in front of the front door, between the camera and the car, stands the driver, a Costa Rican woman in her thirties with dark curly hair, in a plain cream sweater and dark blue trousers, seen from the side and partly cropped by the frame edge, one hand resting on the roof, looking left and down at the rear door with quiet satisfaction. She covers only the front door, never the rear door. Across the street, softly out of focus: a modern café front with deep jade-green glazed tiles, black steel-framed windows and warm light inside.",
+  "generatedAt": "2026-12-19T03:33:33.342Z",
+  "creditsConsumed": 18,
+  "processing": "cropped, resized to 1080px wide, WebP, colour kept"
+}

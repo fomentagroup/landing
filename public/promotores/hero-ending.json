@@ -1,0 +1,12 @@
+{
+  "id": "hero-ending",
+  "source": "kie.ai",
+  "model": "nano-banana-pro",
+  "taskId": "4f2871026c19d028a37548aea9b1e947",
+  "ratio": "16:9",
+  "reference": "hero-still",
+  "prompt": "Realistic documentary-style photograph on a neighbourhood street in San José, Costa Rica. The camera stands on the sidewalk at door height, aimed at a right angle to the side of a parked car: a flat side view, the car body parallel to the image plane, horizontal lines perfectly horizontal. Real textures and natural imperfections, not a 3D render, not a car advertisement, rich true colours, full-frame cinema camera, 50mm lens, shallow depth of field. The car is ordinary, clean and well kept, about ten years old, with correct real-world proportions. The door is bare paint: no sticker, no paper, no badge, no emblem, no scratches. No number plate in view. No text, no letters, no numbers, no logos, no signs, no QR code, no watermark anywhere.\n\nSubject: Use the reference image for the same car, the same driver and clothes, the same café, street and light, seen from further back in a wide frame. The whole side of the car is in view in the right two thirds of the frame, its rear door near the centre of the frame, bare. The driver stands beside the front door, one hand on the roof, looking at the rear door and not covering it. Across the street, out of focus, the jade-tiled café; tropical trees, damp asphalt with soft reflections. The left third of the frame is calm and uncluttered.",
+  "generatedAt": "2026-12-19T03:35:04.140Z",
+  "creditsConsumed": 18,
+  "processing": "resized to 1920px wide, WebP, colour kept"
+}

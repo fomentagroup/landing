@@ -518,5 +518,168 @@
       "home": "Home",
       "made": "© {year} Fomenta · Made in Costa Rica"
     }
+  },
+  "promoters": {
+    "meta": {
+      "title": "Fomenta Promoters · Put your car to work",
+      "description": "Put a local business's QR on your car and earn from the customers you bring in. Waitlist open in Costa Rica."
+    },
+    "nav": {
+      "skip": "Skip to content",
+      "label": "Main",
+      "how": "How it works",
+      "earn": "How you earn",
+      "panel": "Your dashboard",
+      "faq": "Questions",
+      "join": "Become a promoter"
+    },
+    "hero": {
+      "kicker": "Fomenta Promoters · Waitlist",
+      "title": "Your car is already out there. Let it earn.",
+      "body": "Put a local business's QR on it and earn from the customers you bring in.",
+      "cta": "Become a promoter",
+      "alt": "A driver rests her hand on her grey car, parked across from a café, and looks at the sticker on its rear door."
+    },
+    "brands": {
+      "label": "Choose the brand on the sticker",
+      "cafe": "Café del Barrio",
+      "bakery": "Panadería La Espiga",
+      "barber": "Barbería Central",
+      "soda": "Soda La Esquina"
+    },
+    "decal": {
+      "call": "Scan to open your card",
+      "qrLabel": "QR code on the {merchant} sticker. Tap it to see how earning starts.",
+      "tap": "Tap the QR"
+    },
+    "scan": {
+      "group": "Scan demo",
+      "hint": "Tap the QR on the car and see what happens.",
+      "sample": "Example",
+      "theirs": "The phone that scans",
+      "yours": "Your phone",
+      "scanning": "Scanning…",
+      "open": "Open your card",
+      "valid": "Valid scan",
+      "later": "Days later",
+      "client": "New customer: made their first purchase",
+      "earned": "Added to your earnings",
+      "again": "Again"
+    },
+    "close": {
+      "title": "Save your place.",
+      "body": "We are starting in Costa Rica with a few cars at a time. Leave your WhatsApp and we will tell you when you can join.",
+      "doneTitle": "Your place is saved.",
+      "doneBody": "We will write to {phone} when you can join."
+    },
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "María Rojas",
+      "whatsapp": "Your WhatsApp",
+      "whatsappPlaceholder": "8888 8888",
+      "submit": "Become a promoter",
+      "sending": "Saving…",
+      "fine": "We only write about the promoter program. No spam.",
+      "errors": {
+        "name": "Enter your name.",
+        "whatsapp": "Check the number: it has 8 digits, like 8888 8888.",
+        "network": "We could not save your place. Check your connection and try again."
+      }
+    },
+    "footer": {
+      "what": "Fomenta Promoters",
+      "merchants": "For businesses",
+      "made": "© {year} Fomenta · Made in Costa Rica"
+    },
+    "how": {
+      "label": "How it works",
+      "title": "Three steps and you are on the road.",
+      "s1Title": "Register your car.",
+      "s1Body": "With your phone number and the car’s details. We review it before approving it.",
+      "s2Title": "Choose a business.",
+      "s2Body": "You see what each one pays before you join.",
+      "s3Title": "Put its QR on your car.",
+      "s3Body": "It is unique: every scan counts as yours.",
+      "car": "Your car",
+      "review": "In review",
+      "joinOne": "Join",
+      "joined": "Joined"
+    },
+    "earn": {
+      "title": "Two ways to earn.",
+      "scanTitle": "For every valid scan.",
+      "scanBody": "Someone scans your QR with their phone.",
+      "clientTitle": "For every new customer.",
+      "clientBody": "That person signs up and makes their first purchase at the business.",
+      "close": "Each business sets what it pays and its budget. You see it before you put anything on your car."
+    },
+    "gallery": {
+      "title": "Your car, with the brand you choose.",
+      "lede": "Bakeries, barbershops, neighbourhood diners. Join the ones you like.",
+      "bakery": "A cream car outside a bakery, with the Panadería La Espiga sticker on its door.",
+      "barber": "A blue sedan outside a barbershop, with the Barbería Central sticker on its door.",
+      "soda": "A red pickup outside a neighbourhood diner, with the Soda La Esquina sticker on its door."
+    },
+    "panel": {
+      "label": "Your dashboard",
+      "title": "You know what every scan did.",
+      "body": "Scans, new customers and earnings for each business, on your phone.",
+      "head": "Your businesses",
+      "scans": "Valid scans",
+      "clients": "New customers",
+      "earnings": "Earnings",
+      "pending": "To be confirmed",
+      "confirmed": "Confirmed",
+      "paid": "Paid"
+    },
+    "fair": {
+      "title": "Fair play for everyone.",
+      "yes": "What counts",
+      "yes1": "A person scanning your QR with their own phone.",
+      "yes2": "A new customer making their first purchase.",
+      "no": "What does not count",
+      "no1": "Your own scans.",
+      "no2": "The same phone scanning again and again.",
+      "privacy": "Whoever scans stays anonymous until they choose to sign up. We do not track their location."
+    },
+    "faq": {
+      "label": "Questions",
+      "title": "What drivers ask.",
+      "items": {
+        "amount": {
+          "q": "How much will I earn?",
+          "a": "We have not published amounts yet. It will depend on what each business pays and how many people scan your QR. We will not promise you a figure."
+        },
+        "payer": {
+          "q": "Who pays me?",
+          "a": "We are working that out. You will know who pays, when and how before you put any sticker on."
+        },
+        "paint": {
+          "q": "Does the sticker damage the paint?",
+          "a": "We are still choosing the material. We will tell you what it is and how it comes off before you put it on."
+        },
+        "several": {
+          "q": "Can I carry several brands?",
+          "a": "Yes, you can join several businesses. Each one has its own QR."
+        },
+        "work": {
+          "q": "Can I join if I drive a taxi, for an app or for deliveries?",
+          "a": "We are reviewing the rules for each case. Sign up and tell us how you use your car."
+        },
+        "moto": {
+          "q": "What if I have a motorbike?",
+          "a": "We are starting with cars only. Sign up anyway and we will tell you if we open to motorbikes."
+        },
+        "leave": {
+          "q": "Can I leave?",
+          "a": "Yes. You leave the business’s program and take the sticker off."
+        }
+      }
+    },
+    "merchants": {
+      "q": "Do you have a business?",
+      "a": "Put your brand on the road.",
+      "link": "See Fomenta for businesses"
+    }
   }
 }

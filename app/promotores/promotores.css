@@ -1,0 +1,1070 @@
+/*
+ * /promotores, "Bajando a la calle". Asphalt instead of walnut; everything else comes from the
+ * `.l3` tokens in landing3.css, which this file loads after. Design package: PROMOTORES.md.
+ */
+
+.l3.pr {
+  --asphalt: #1f2426;
+  --asphalt-2: #2b3134;
+  --on-asphalt: #eef0ec;
+  --on-asphalt-2: #b9c0be;
+  --lane: #e3b23c; /* road paint: the lane and one state tag, never text */
+  --scrim-rgb: 14, 18, 20;
+  /* The shared nav and footer read the walnut tokens. */
+  --walnut: var(--asphalt);
+  --walnut-2: var(--asphalt-2);
+  --on-walnut: var(--on-asphalt);
+  --on-walnut-2: var(--on-asphalt-2);
+}
+.pr .l3-nav {
+  background: rgba(31, 36, 38, 0.82);
+}
+.pr .l3-nav-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pr .l3-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pr .l3-footer .l3-lang button {
+  min-width: 44px;
+}
+
+/* --- Hero: copy, the car, the chips, the phone ------------------------------------------------ */
+
+.pr-hero {
+  padding: 92px var(--gutter) 56px;
+  background: var(--asphalt);
+  color: var(--on-asphalt);
+}
+.pr-hero-grid {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+}
+.pr-hero .l3-kicker {
+  margin-bottom: 14px;
+  color: var(--on-asphalt-2);
+  opacity: 1;
+}
+.pr-hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.375rem, 1.1rem + 5.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pr-hero-body {
+  max-width: 32ch;
+  margin-top: 14px;
+  font-size: var(--step-lead);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.pr-hero-cta {
+  width: 100%;
+  margin-top: 20px;
+}
+.pr-hero-play {
+  margin-top: 24px;
+}
+.pr-scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  background: var(--asphalt-2);
+}
+.pr-scene > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* On a phone the photograph runs edge to edge, so the QR is large enough to scan. */
+@media (max-width: 599px) {
+  .pr-scene {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+}
+
+/* --- The decal: placed by percentage on the rear door of each photograph ------------------------ */
+
+.pr-decal,
+.pr-cars .pr-decal-box {
+  position: absolute;
+  left: var(--x, 4%);
+  top: var(--y, 49.2%);
+  width: var(--w, 33.2%);
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+}
+.pr-face {
+  position: absolute;
+  inset: 0;
+  padding: 2.4cqw;
+  border-radius: 6cqw;
+  background: #f4f3ee; /* paper in daylight, not a screen's white */
+  box-shadow: 0 0.6cqw 1.6cqw rgba(var(--scrim-rgb), 0.45); /* the edge lifts off the paint */
+}
+.pr-face-print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 6cqw 5cqw 5.5cqw;
+  border-radius: 4cqw;
+  background: var(--brand);
+  color: var(--brand-ink);
+  text-align: center;
+}
+.pr-face-name {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  font-family: var(--f-display);
+  font-size: 7.6cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.pr-face-name svg {
+  flex: none;
+  width: 9.5cqw;
+  height: 9.5cqw;
+  fill: currentColor;
+}
+.pr-face-qr {
+  display: block;
+  width: 82cqw;
+  border-radius: 2.5cqw;
+  background: #fff;
+  fill: #141110;
+}
+.pr-face-call {
+  font-size: 7cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pr-decal-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 6cqw;
+  cursor: pointer;
+}
+.l3 .pr-decal-hit:focus-visible {
+  outline: 3px solid var(--accent-glow);
+  outline-offset: 4px;
+  border-radius: 6cqw;
+}
+
+/* The invitation: a ring around the decal and the cue above it, only while idle. */
+.pr-decal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6cqw;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  opacity: 0;
+  pointer-events: none;
+}
+.pr-scene[data-step='idle'] .pr-decal:not(:has(.pr-peel))::after {
+  animation: l3-pulse 2.6s var(--ease-out) infinite;
+}
+.pr-tap {
+  position: absolute;
+  bottom: calc(100% + 8% + 6px); /* clears the ring at its widest */
+  left: 50%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--asphalt);
+  color: var(--on-asphalt);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.pr-scene[data-step='idle'] .pr-decal:not(:has(.pr-peel)) .pr-tap {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/*
+ * The peel. The sheet is clipped by a half-plane whose edge runs parallel to the decal's diagonal;
+ * moving that edge from past the top right corner to past the bottom left takes the sheet off. The
+ * fold rides the same edge: its wrapper travels sideways at the same rate.
+ */
+.pr-peel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6cqw;
+  pointer-events: none;
+}
+.pr-peel-sheet {
+  position: absolute;
+  inset: 0;
+}
+.pr-peel[data-layer='paper'] .pr-peel-sheet {
+  background: #f4f3ee;
+}
+.pr-peel-fold {
+  position: absolute;
+  inset: 0;
+  transform: translateX(150%);
+}
+.pr-peel-fold i {
+  position: absolute;
+  right: 100%;
+  top: -75%;
+  width: 26%;
+  height: 250%;
+  background: #d3d4ce;
+  transform: rotate(-36.87deg);
+  transform-origin: 100% 50%;
+}
+.pr-peel[data-running='true'] {
+  --peel: 320ms;
+}
+.pr-peel[data-layer='paper'][data-running='true'] {
+  --peel: 700ms;
+  --peel-wait: 250ms;
+}
+.pr-peel[data-running='true'] .pr-peel-sheet {
+  animation: pr-peel-sheet var(--peel) var(--ease-in-out) var(--peel-wait, 0ms) both;
+}
+.pr-peel[data-running='true'] .pr-peel-fold {
+  animation: pr-peel-fold var(--peel) var(--ease-in-out) var(--peel-wait, 0ms) both;
+}
+@keyframes pr-peel-sheet {
+  from {
+    clip-path: polygon(-100% -200%, 400% 300%, -300% 300%, -300% -200%);
+  }
+  to {
+    clip-path: polygon(-300% -200%, 200% 300%, -300% 300%, -300% -200%);
+  }
+}
+@keyframes pr-peel-fold {
+  from {
+    transform: translateX(150%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Chips ------------------------------------------------------------------------------------ */
+
+.pr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pr-chips legend {
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+  color: var(--on-asphalt-2);
+}
+.pr-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  background: var(--asphalt-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+.pr-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pr-chip i {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .pr-chip:hover {
+    background: #3a4246;
+  }
+}
+.pr-chip:has(input:checked) {
+  background: var(--on-asphalt);
+  color: var(--ink);
+}
+.pr-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent-glow);
+  outline-offset: 3px;
+}
+
+/* --- The phone: a short invitation, then one fixed height for every step of the demo ---------- */
+
+.pr-phone {
+  display: flex;
+  flex-direction: column;
+  height: 264px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  scroll-margin-block: 88px 16px;
+}
+.pr-phone[data-step='idle'] {
+  height: auto;
+  padding-block: 20px;
+  background: var(--asphalt-2);
+  color: var(--on-asphalt);
+}
+.pr-phone-hint {
+  max-width: 24ch;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.pr-phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.pr-sample {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.pr-finder,
+.pr-card,
+.pr-mine {
+  flex: 1;
+  margin-top: 12px;
+  animation: pr-in 0.35s var(--ease-out) both;
+}
+@keyframes pr-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.pr-finder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 12px;
+  background: var(--asphalt);
+  color: var(--on-asphalt);
+  font-size: 0.9375rem;
+}
+.pr-finder-box {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+}
+.pr-finder-box i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid var(--accent-glow);
+}
+.pr-finder-box i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 3px 0 0 3px;
+}
+.pr-finder-box i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 3px 3px 0 0;
+}
+.pr-finder-box i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 3px 3px;
+}
+.pr-finder-box i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 3px 3px 0;
+}
+.pr-finder-box b {
+  position: absolute;
+  inset: 8px;
+  border-top: 2px solid var(--accent-glow);
+  animation: pr-sweep 1.05s var(--ease-in-out) both;
+}
+@keyframes pr-sweep {
+  to {
+    transform: translateY(100%);
+  }
+}
+.pr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+.pr-card strong {
+  font-family: var(--f-display);
+  font-size: 1.625rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.pr-card-open {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--brand-ink);
+  color: var(--brand);
+  font-weight: 500;
+}
+.pr-mine {
+  display: flex;
+  flex-direction: column;
+}
+.pr-mine-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+.pr-mine-name i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+.pr-mine ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pr-mine li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.pr-mine li[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.pr-mine li small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.pr-mine li svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--accent);
+}
+.pr-mine li svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pr-mine-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: auto -4px -4px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.pr-mine-total[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.pr-mine-total button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* --- How it works: three steps along one road ------------------------------------------------- */
+
+.pr-decal-box {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+}
+.pr-road {
+  --drawn: 1;
+  --road: 40px;
+  position: relative;
+  margin-top: 40px;
+  padding-left: calc(var(--road) + 20px);
+}
+/* The asphalt, full length; its lane dashes are uncovered as the visitor advances. */
+.pr-road::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--road);
+  border-radius: 10px;
+  background: var(--asphalt);
+}
+.pr-road-lane {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: calc(var(--road) / 2 - 2px);
+  width: 4px;
+  background: repeating-linear-gradient(180deg, var(--lane) 0 18px, transparent 18px 34px);
+  clip-path: inset(0 0 calc((1 - var(--drawn)) * 100%) 0);
+}
+.pr-steps {
+  display: grid;
+  gap: 48px;
+}
+.pr-steps h3 {
+  font-family: var(--f-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+.pr-steps p {
+  max-width: 34ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.pr-frag {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--sunk);
+}
+.pr-frag--car {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px 12px;
+}
+.pr-frag--car svg {
+  grid-column: 1 / -1;
+  width: min(220px, 100%);
+  margin-inline: auto;
+  fill: #596265;
+}
+.pr-frag--car .pr-glass {
+  fill: #cfdad8;
+}
+.pr-frag--car circle {
+  fill: #14181a;
+}
+.pr-frag--car .pr-hub {
+  fill: #b4bcbc;
+}
+.pr-frag--car span {
+  font-weight: 500;
+}
+.pr-frag--car strong {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lane);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pr-frag--list {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+.pr-frag--list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 0.9375rem;
+}
+.pr-frag--list i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+.pr-frag--list span {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.pr-frag--list b {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.pr-frag--list b[data-on] {
+  background: var(--accent-muted);
+  color: var(--accent-hover);
+}
+.pr-frag--decal {
+  display: grid;
+  place-items: center;
+  background: #596265;
+}
+.pr-frag--decal .pr-decal-box {
+  width: 150px;
+}
+
+/* --- How you earn: two statements and a plus -------------------------------------------------- */
+
+.pr-earn {
+  padding-top: 0;
+}
+.pr-earn-sum {
+  display: grid;
+  gap: 28px;
+  margin-top: 40px;
+}
+.pr-earn-sum h3 {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.pr-earn-sum p {
+  max-width: 32ch;
+  margin-top: 10px;
+  font-size: var(--step-lead);
+  line-height: 1.4;
+}
+.pr-plus {
+  width: 44px;
+  height: 44px;
+  fill: var(--ink);
+}
+.pr-earn-close {
+  max-width: 52ch;
+  margin-top: 40px;
+  color: var(--ink-2);
+}
+
+/* --- Choose your brand: cars side by side; a swipe on phones ----------------------------------- */
+
+.pr-gallery {
+  padding-top: 0;
+}
+.pr-cars {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.pr-cars::-webkit-scrollbar {
+  display: none;
+}
+.pr-cars li {
+  position: relative;
+  flex: none;
+  width: min(80vw, 420px);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  background: var(--sunk);
+  scroll-snap-align: start;
+}
+.pr-cars img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Your dashboard ---------------------------------------------------------------------------- */
+
+.pr-panel {
+  background: var(--asphalt);
+  color: var(--on-asphalt);
+}
+.pr-panel .l3-lede {
+  color: var(--on-asphalt-2);
+}
+.pr-panel-grid {
+  display: grid;
+  gap: 40px;
+}
+.pr-board {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.pr-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pr-board-head strong {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+.pr-board > ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pr-board li {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--sunk);
+}
+.pr-board li > strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.pr-board li i {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+.pr-board dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.pr-board dt {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.pr-board dd {
+  margin-top: 2px;
+  font-family: var(--f-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pr-board dl > div:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pr-board dd.pr-state {
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f0dcae;
+  font-family: var(--f-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.pr-board dd.pr-state[data-state='confirmed'] {
+  background: #cfe3d9;
+}
+.pr-board dd.pr-state[data-state='paid'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* --- Fair play ----------------------------------------------------------------------------------- */
+
+.pr-fair-grid {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+}
+.pr-fair h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.pr-fair-grid ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+.pr-fair-grid li {
+  max-width: 24ch;
+  font-family: var(--f-display);
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.pr-fair-privacy {
+  max-width: 60ch;
+  margin-top: 48px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--accent-muted);
+}
+
+.pr-faq {
+  padding-top: 0;
+}
+.pr-faq .l3-title {
+  font-size: clamp(2.25rem, 1.5rem + 1.7vw, 3.25rem);
+}
+
+/* --- For Merchants: one quiet band ---------------------------------------------------------------- */
+
+.pr-merchants {
+  padding-block: 56px;
+  background: var(--sunk);
+}
+.pr-merchants .l3-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+.pr-merchants h2 {
+  font-family: var(--f-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+.pr-merchants h2 span {
+  display: block;
+}
+.pr-merchants a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .pr-road {
+    --road: 56px;
+    margin-top: 64px;
+    padding: calc(var(--road) + 36px) 0 0;
+  }
+  .pr-road::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: var(--road);
+  }
+  .pr-road-lane {
+    inset: calc(var(--road) / 2 - 2px) 20px auto;
+    width: auto;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--lane) 0 28px, transparent 28px 52px);
+    clip-path: inset(0 calc((1 - var(--drawn)) * 100%) 0 0);
+  }
+  .pr-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+  /* Titles, texts and fragments line up across the three steps. */
+  .pr-steps li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .pr-frag {
+    align-content: center;
+    min-height: 248px;
+    margin-top: 24px;
+  }
+  .pr-earn-sum {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 64px;
+  }
+  .pr-plus {
+    width: 64px;
+    height: 64px;
+  }
+  .pr-earn-close {
+    margin-top: 56px;
+  }
+  .pr-cars {
+    width: min(1240px, 100% - 2 * var(--gutter));
+    gap: 28px;
+    margin: 56px auto 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .pr-cars li {
+    flex: 1;
+    width: auto;
+  }
+  .pr-cars li:nth-child(2) {
+    margin-top: 72px;
+    margin-bottom: -72px;
+  }
+  .pr-gallery {
+    padding-bottom: calc(var(--section) + 72px);
+  }
+  .pr-panel-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+    gap: 64px;
+    align-items: center;
+  }
+  .pr-board dl {
+    grid-template-columns: 1fr 1fr 1.2fr;
+    align-items: start;
+  }
+  .pr-board dl > div:last-child {
+    display: block;
+    grid-column: auto;
+  }
+  .pr-board dd.pr-state {
+    display: inline-block;
+    margin-top: 5px;
+  }
+  .pr-fair-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 56px;
+  }
+}
+
+/* --- The close -------------------------------------------------------------------------------- */
+
+.pr-close {
+  padding-block: clamp(72px, 11vw, 152px);
+}
+.pr-close-grid {
+  display: grid;
+  gap: 8px 64px;
+}
+
+/* --- Wide screens, until the scrubbed hero exists --------------------------------------------- */
+
+@media (min-width: 560px) {
+  .pr-hero-cta {
+    width: auto;
+  }
+  .pr-hero-play {
+    max-width: 520px;
+  }
+}
+@media (min-width: 900px) {
+  .pr-hero {
+    padding-block: 112px 88px;
+  }
+  .pr-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    gap: 64px;
+    align-items: start;
+  }
+  .pr-hero-copy {
+    position: sticky;
+    top: 136px;
+  }
+  .pr-hero-play {
+    margin-top: 0;
+  }
+  .pr-close-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  }
+  .pr-close .l3-form,
+  .pr-close .l3-done {
+    margin-top: 0;
+  }
+}
+
+/* Without script or motion the decal starts revealed. */
+@media (prefers-reduced-motion: reduce) {
+  .pr-peel {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .pr-peel,
+  .pr-tap,
+  .pr-decal-hit,
+  .pr-chips,
+  .pr-phone {
+    display: none;
+  }
+}
