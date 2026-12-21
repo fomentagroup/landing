@@ -42,6 +42,8 @@
       "errors": {
         "business": "Enter your business name.",
         "whatsapp": "Check the number: it has 8 digits, like 8888 8888.",
+        "kind": "Choose what kind of business it is.",
+        "province": "Choose the province your business is in.",
         "network": "We couldn't save your place. Check your connection and try again."
       },
       "done": {

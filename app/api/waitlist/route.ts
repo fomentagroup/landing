@@ -79,7 +79,15 @@ export async function POST(request: Request) {
     .trim()
     .slice(0, 120);
   const whatsapp = digits(body?.whatsapp);
-  if (business.length < 2 || !PHONE.test(whatsapp)) {
+  // The main page asks for kind and province with the name; the older pages ask for them later.
+  const kind = String(body?.kind ?? '');
+  const province = String(body?.province ?? '');
+  if (
+    business.length < 2 ||
+    !PHONE.test(whatsapp) ||
+    !KINDS.has(kind) ||
+    !PROVINCES.has(province)
+  ) {
     return NextResponse.json({ code: 'invalid_waitlist_entry' }, { status: 422 });
   }
   const result = await send('POST', '', {
@@ -87,10 +95,15 @@ export async function POST(request: Request) {
     whatsapp,
     source: 'landing',
   });
-  if (!result.ok || typeof result.data.id !== 'string') {
+  const id = result.data.id;
+  if (!result.ok || typeof id !== 'string') {
     return NextResponse.json({ code: 'waitlist_unavailable' }, { status: 502 });
   }
-  return NextResponse.json({ id: result.data.id }, { status: 201 });
+  if (kind || province) {
+    // The request is already saved; details that fail to arrive are logged by send(), not fatal.
+    await send('PATCH', `/${id}/details`, { kind: kind || null, province: province || null });
+  }
+  return NextResponse.json({ id }, { status: 201 });
 }
 
 export async function PATCH(request: Request) {

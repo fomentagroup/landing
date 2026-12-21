@@ -42,6 +42,8 @@
       "errors": {
         "business": "Escribe el nombre de tu negocio.",
         "whatsapp": "Revisa el número: son 8 dígitos, como 8888 8888.",
+        "kind": "Elige qué tipo de negocio es.",
+        "province": "Elige la provincia donde está tu negocio.",
         "network": "No pudimos guardar tu lugar. Revisa tu conexión e inténtalo de nuevo."
       },
       "done": {
